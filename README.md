@@ -1,4 +1,5 @@
 # Mindset for IELTS (Level 1) — Unit 3: Reading (*Cities of the Future*)
+![Mindset for IELTS Unit 3 Reading Preview](./preview.jpg)
 
 An interactive, mobile-friendly, single-file HTML5 reading practice web application for **Mindset for IELTS — Unit 3: Reading (*Cities of the Future*)**, designed to train skimming, paragraph organisation, distractor analysis, and IELTS Multiple Choice strategies.
 
