@@ -2,7 +2,7 @@
 
 An interactive, mobile-friendly, single-file HTML5 reading practice web application for **Mindset for IELTS — Unit 3: Reading (*Cities of the Future*)**, designed to train skimming, paragraph organisation, distractor analysis, and IELTS Multiple Choice strategies.
 
-🔗 **Live Demo:** [https://mohammadjavadhn.github.io/mindset-unit3-reading/](https://mohammadjavadhn.github.io/mindset-unit3-reading/)
+🔗 **Live Demo:** [https://mohammadjavadhn.github.io/mindset1-unit3-reading/](https://mohammadjavadhn.github.io/mindset1-unit3-reading/)
 
 ---
 
@@ -43,7 +43,7 @@ mindset-unit3-reading/
 
 ## 🚀 Usage
 
-1. Open the [Live Demo](https://mohammadjavadhn.github.io/mindset-unit3-reading/) directly in Chrome, Edge, or Safari (recommended for best UK voice quality).
+1. Open the [Live Demo](https://mohammadjavadhn.github.io/mindset1-unit3-reading/) directly in Chrome, Edge, or Safari (recommended for best UK voice quality).
 2. Or download `index.html` and open it locally in any browser—no build step or server required.
 
 ---
