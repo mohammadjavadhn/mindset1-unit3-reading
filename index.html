@@ -1,0 +1,3598 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mindset for IELTS Foundation — Unit 3: Reading (Cities of the Future)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & THEME TOKENS
+       ========================================================================== */
+    :root {
+      --bg-app: #f4f6fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-chip: #eef2ff;
+      --bg-chip-hover: #e0e7ff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: rgba(79, 70, 229, 0.1);
+      --primary-border: rgba(79, 70, 229, 0.35);
+
+      --success: #16a34a;
+      --success-bg: #f0fdf4;
+      --success-border: #86efac;
+
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --warning-border: #fcd34d;
+
+      --highlight-yellow: #fef08a;
+      --highlight-active: #dbeafe;
+      --evidence-flash: #bbf7d0;
+      --part-badge-bg: #e0e7ff;
+      --part-badge-text: #3730a3;
+      --part-span-bg: rgba(79, 70, 229, 0.08);
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 30px rgba(15, 23, 42, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      --passage-font-size: 16px;
+      --passage-line-height: 1.75;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --bg-elevated: #1f2937;
+      --bg-chip: #1e1b4b;
+      --bg-chip-hover: #312e81;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border: #273449;
+      --border-strong: #3b4c68;
+
+      --primary: #818cf8;
+      --primary-hover: #6366f1;
+      --primary-soft: rgba(129, 140, 248, 0.16);
+      --primary-border: rgba(129, 140, 248, 0.45);
+
+      --success: #4ade80;
+      --success-bg: rgba(22, 163, 74, 0.16);
+      --success-border: rgba(74, 222, 128, 0.4);
+
+      --danger: #f87171;
+      --danger-bg: rgba(220, 38, 38, 0.16);
+      --danger-border: rgba(248, 113, 113, 0.4);
+
+      --warning: #fbbf24;
+      --warning-bg: rgba(217, 119, 6, 0.16);
+      --warning-border: rgba(251, 191, 36, 0.4);
+
+      --highlight-yellow: rgba(250, 204, 21, 0.32);
+      --highlight-active: rgba(96, 165, 250, 0.25);
+      --evidence-flash: rgba(74, 222, 128, 0.3);
+      --part-badge-bg: #312e81;
+      --part-badge-text: #e0e7ff;
+      --part-span-bg: rgba(129, 140, 248, 0.15);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.55);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       IN-APP BROWSER BANNER
+       ========================================================================== */
+    .webview-banner {
+      display: none;
+      background: var(--warning-bg);
+      color: var(--text-primary);
+      border-bottom: 1px solid var(--warning-border);
+      padding: 8px 16px;
+      font-size: 13px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .webview-banner.visible {
+      display: flex;
+    }
+    .webview-banner button {
+      background: transparent;
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-full);
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       STICKY HEADER & STEPPER
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-top {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 16px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+    }
+    .icon-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .icon-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .student-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      border-radius: var(--radius-full);
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .header-progress-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 16px 10px;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #6366f1);
+      border-radius: var(--radius-full);
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    .stepper-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
+    }
+
+    .step-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-radius: var(--radius-full);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .step-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .step-pill.current {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .step-pill.done {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success-border);
+    }
+    .step-pill.done.current {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    /* ==========================================================================
+       SCRATCHPAD DRAWER
+       ========================================================================== */
+    .scratchpad-drawer {
+      display: none;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 16px 0;
+    }
+    .scratchpad-drawer.open {
+      display: block;
+    }
+    .scratchpad-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .scratchpad-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .scratchpad-textarea {
+      width: 100%;
+      min-height: 84px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      padding: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .scratchpad-textarea:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    /* ==========================================================================
+       MAIN CONTAINER & CARDS
+       ========================================================================== */
+    .app-main {
+      flex: 1;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 18px 16px 36px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .welcome-card {
+      background: linear-gradient(135deg, var(--primary-soft), var(--bg-surface));
+      border: 1px solid var(--primary-border);
+    }
+
+    .welcome-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .name-input-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .text-input {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      font-size: 14px;
+      min-width: 210px;
+    }
+    .text-input:focus {
+      outline: 2px solid var(--primary);
+      border-color: transparent;
+    }
+
+    .ex-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ex-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      margin-bottom: 6px;
+    }
+
+    .ex-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .ex-instruction {
+      margin: 6px 0 0;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    .tip-box {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-left: 4px solid var(--warning);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+    .tip-box strong {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--warning);
+    }
+
+    /* ==========================================================================
+       SPLIT-SCREEN IELTS READING LAYOUT
+       ========================================================================== */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .passage-pane {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      position: sticky;
+      top: 128px;
+      max-height: calc(100vh - 150px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .passage-toolbar {
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      transition: all 0.15s ease;
+    }
+    .tool-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .tool-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .tool-btn.highlight-on {
+      background: #facc15;
+      color: #1e293b;
+      border-color: #eab308;
+    }
+
+    .voice-select {
+      max-width: 175px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .voice-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: var(--radius-full);
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .passage-scroll {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: var(--passage-font-size);
+      line-height: var(--passage-line-height);
+    }
+
+    .passage-heading {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin: 0 0 6px;
+    }
+
+    .passage-para {
+      margin: 0 0 16px;
+    }
+    .passage-para:last-child {
+      margin-bottom: 0;
+    }
+
+    .sentence-span {
+      border-radius: 4px;
+      padding: 1px 2px;
+      transition: background-color 0.2s ease;
+    }
+    .highlighter-active .sentence-span {
+      cursor: pointer;
+    }
+    .highlighter-active .sentence-span:hover {
+      background: rgba(250, 204, 21, 0.25);
+    }
+    .sentence-span.user-highlighted {
+      background: var(--highlight-yellow);
+    }
+    .sentence-span.tts-speaking {
+      background: var(--highlight-active);
+      outline: 2px solid var(--primary-border);
+    }
+    .sentence-span.evidence-flash,
+    .part-span.evidence-flash {
+      background: var(--evidence-flash) !important;
+      outline: 2px solid var(--success);
+      transition: all 0.25s ease;
+    }
+
+    .part-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 21px;
+      height: 21px;
+      border-radius: var(--radius-full);
+      background: var(--part-badge-bg);
+      color: var(--part-badge-text);
+      font-size: 12px;
+      font-weight: 800;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    .part-span {
+      background: var(--part-span-bg);
+      border-radius: 4px;
+      padding: 1px 3px;
+      font-weight: 600;
+    }
+
+    /* Glossary Word */
+    .glossary-word {
+      border-bottom: 2px dotted var(--primary);
+      cursor: pointer;
+      font-weight: 600;
+      border-radius: 3px;
+      padding: 0 1px;
+    }
+    .glossary-word:hover {
+      background: var(--primary-soft);
+    }
+
+    /* Mobile Peek Drawer */
+    .peek-fab {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 16px;
+      z-index: 45;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-full);
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: var(--shadow-lg);
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 60;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop.open {
+      display: flex;
+    }
+    .drawer-panel {
+      width: min(94vw, 520px);
+      height: 100%;
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       INTERACTIVE CONTROLS (CHIPS, PILLS, CARDS, TIMERS)
+       ========================================================================== */
+    .chip-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .word-chip {
+      background: var(--bg-chip);
+      color: var(--primary);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-full);
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .word-chip:hover {
+      background: var(--bg-chip-hover);
+    }
+    .word-chip.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+    .word-chip.used {
+      opacity: 0.4;
+      text-decoration: line-through;
+    }
+
+    /* Exercise 1 Visual Grid */
+    .visual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .visual-card {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.2s ease;
+    }
+    .visual-card.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+    .visual-card.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+    .visual-svg-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+    }
+    .visual-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .drop-slot {
+      width: 100%;
+      min-height: 40px;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .drop-slot.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .drop-slot.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .drop-slot.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .inline-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 150px;
+      padding: 3px 10px;
+      margin: 0 4px;
+      border: 2px dashed var(--primary-border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .inline-slot.filled {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .inline-slot.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+    .inline-slot.incorrect {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    /* Question Items & Option Pills */
+    .q-item {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease;
+    }
+    .q-item.correct {
+      border-color: var(--success-border);
+      background: var(--success-bg);
+    }
+    .q-item.incorrect {
+      border-color: var(--danger-border);
+      background: var(--danger-bg);
+    }
+
+    .q-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .q-text {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .pred-underline {
+      text-decoration: underline;
+      text-decoration-color: var(--primary);
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 3px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .choice-pill {
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-radius: var(--radius-full);
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+    .choice-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .choice-pill.selected {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .choice-pill.correct-ans {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+    .choice-pill.wrong-ans {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .mcq-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mcq-card {
+      text-align: left;
+      width: 100%;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 14.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .mcq-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .mcq-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .mcq-card.correct-ans {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--text-primary);
+    }
+    .mcq-card.wrong-ans {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--text-primary);
+    }
+    .mcq-letter {
+      flex: 0 0 24px;
+      height: 24px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .mcq-card.selected .mcq-letter {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .feedback-line {
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .feedback-line.ok {
+      background: rgba(22, 163, 74, 0.12);
+      color: var(--success);
+    }
+    .feedback-line.err {
+      background: rgba(220, 38, 38, 0.12);
+      color: var(--danger);
+    }
+
+    .paraphrase-badge {
+      display: inline-block;
+      margin-top: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .locate-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      border-radius: var(--radius-full);
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .locate-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .flag-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    .flag-btn.flagged {
+      background: var(--warning-bg);
+      color: var(--warning);
+      border-color: var(--warning-border);
+    }
+
+    .hint-box {
+      margin-top: 8px;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .flagged-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--warning);
+    }
+
+    /* Action Buttons */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: var(--radius-sm);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+    .btn-success {
+      background: var(--success);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       GLOSSARY POPOVER & MODALS (VOCABULARY FLIP-CARDS, CONFIRM)
+       ========================================================================== */
+    .glossary-popover {
+      display: none;
+      position: fixed;
+      z-index: 80;
+      width: min(90vw, 310px);
+      background: var(--bg-elevated);
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-lg);
+    }
+    .glossary-popover.open {
+      display: block;
+    }
+    .glossary-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .glossary-pop-word {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .glossary-pop-pos {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-left: 6px;
+    }
+
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(15, 23, 42, 0.65);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      width: min(95vw, 480px);
+      padding: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* 3D Flip Card */
+    .flip-scene {
+      perspective: 1000px;
+      width: 100%;
+      height: 230px;
+      margin: 14px 0;
+      cursor: pointer;
+    }
+    .flip-card {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .flip-card.flipped {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--primary-border);
+      background: var(--bg-subtle);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: var(--primary-soft);
+    }
+
+    /* ==========================================================================
+       RESULTS SCREEN
+       ========================================================================== */
+    .results-hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+    .score-ring {
+      width: 112px;
+      height: 112px;
+      border-radius: var(--radius-full);
+      background: conic-gradient(var(--primary) calc(var(--pct, 0) * 1%), var(--border) 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .score-ring-inner {
+      width: 88px;
+      height: 88px;
+      border-radius: var(--radius-full);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin: 16px 0;
+    }
+    .breakdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .breakdown-item:hover {
+      border-color: var(--primary);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: var(--shadow-lg);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       PERSISTENT FOOTER
+       ========================================================================== */
+    .app-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 14px 16px;
+      margin-top: auto;
+    }
+    .footer-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .telegram-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #0088cc;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .telegram-pill:hover {
+      opacity: 0.92;
+    }
+
+    /* ==========================================================================
+       RESPONSIVE (< 900px)
+       ========================================================================== */
+    @media (max-width: 899px) {
+      .split-layout {
+        grid-template-columns: 1fr;
+      }
+      .passage-pane {
+        position: static;
+        max-height: none;
+      }
+      .peek-fab.show-fab {
+        display: inline-flex;
+      }
+    }
+
+    /* ==========================================================================
+       PRINT / PDF STYLES
+       ========================================================================== */
+    @media print {
+      .app-header, .webview-banner, .peek-fab, .scratchpad-drawer,
+      .action-bar, .passage-toolbar, .btn, .flag-btn, .locate-btn {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+      }
+      .app-footer {
+        display: block !important;
+        border-top: 1px solid #cbd5e1;
+        margin-top: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- In-App Browser Tip Banner -->
+  <div id="webviewBanner" class="webview-banner" role="status">
+    <span>💡 For the best UK voice, open this page in Chrome or Safari.</span>
+    <button type="button" id="dismissBannerBtn">Dismiss</button>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand-block">
+        <div class="brand-title">Mindset for IELTS Foundation — Unit 3: Reading</div>
+        <div class="brand-subtitle">Cities of the Future</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="studentBadgeBtn" class="student-badge" title="Edit student name">
+          👤 <span id="headerStudentName">Student</span>
+        </button>
+        <button type="button" id="scratchpadToggleBtn" class="icon-btn" aria-expanded="false">
+          📝 Scratchpad
+        </button>
+        <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="Toggle Light/Dark Mode">
+          🌙 Dark
+        </button>
+      </div>
+    </div>
+
+    <div class="header-progress-wrap">
+      <div class="progress-meta">
+        <span id="stepIndicatorText">Exercise 1 of 10</span>
+        <span id="liveScoreText">Score: 0 / 38</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+      <nav id="stepperPills" class="stepper-pills" aria-label="Exercise navigation"></nav>
+    </div>
+  </header>
+
+  <!-- Collapsible Scratchpad Drawer -->
+  <section id="scratchpadDrawer" class="scratchpad-drawer" aria-label="IELTS Scratchpad">
+    <div class="scratchpad-card">
+      <div class="scratchpad-header">
+        <span>📝 IELTS Reading Scratchpad (Auto-saved)</span>
+        <button type="button" id="closeScratchpadBtn" class="tool-btn">Close</button>
+      </div>
+      <textarea id="scratchpadTextarea" class="scratchpad-textarea" placeholder="Jot down keywords, paragraph topics, or paraphrases here..."></textarea>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main id="appMain" class="app-main"></main>
+
+  <!-- Floating Mobile Peek Passage Button -->
+  <button type="button" id="peekPassageFab" class="peek-fab">
+    📖 Peek Passage
+  </button>
+
+  <!-- Mobile Slide-Over Passage Drawer -->
+  <div id="passageDrawer" class="drawer-backdrop" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-top">
+        <span>📖 Reading Passage</span>
+        <button type="button" id="closeDrawerBtn" class="tool-btn">✕ Close</button>
+      </div>
+      <div id="drawerPassageHost" style="flex:1; display:flex; flex-direction:column; overflow:hidden;"></div>
+    </div>
+  </div>
+
+  <!-- Floating Glossary Popover -->
+  <div id="glossaryPopover" class="glossary-popover" role="dialog" aria-label="Vocabulary definition">
+    <div class="glossary-pop-head">
+      <div>
+        <span id="popWord" class="glossary-pop-word"></span>
+        <span id="popPos" class="glossary-pop-pos"></span>
+      </div>
+      <button type="button" id="closePopBtn" class="tool-btn">✕</button>
+    </div>
+    <p id="popDef" style="margin: 0 0 10px; font-size: 13.5px; color: var(--text-primary);"></p>
+    <button type="button" id="popSpeakBtn" class="btn btn-primary" style="padding: 6px 12px; font-size: 12.5px; width: 100%;">
+      🔊 Listen (UK)
+    </button>
+  </div>
+
+  <!-- Edit Name Modal -->
+  <div id="nameModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 style="margin:0 0 10px;">Student Name</h3>
+      <p style="margin:0 0 12px; font-size:13.5px; color:var(--text-secondary);">Enter your name so it appears on your score report and printable PDF.</p>
+      <input type="text" id="modalNameInput" class="text-input" style="width:100%; margin-bottom:14px;" placeholder="e.g. Ali Rezaei" />
+      <div class="btn-group" style="justify-content:flex-end;">
+        <button type="button" id="cancelNameBtn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="saveNameBtn" class="btn btn-primary">Save Name</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirm Modal (Replaces window.confirm) -->
+  <div id="confirmModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 id="confirmTitle" style="margin:0 0 8px;">Reset All Progress?</h3>
+      <p id="confirmBody" style="margin:0 0 16px; font-size:14px; color:var(--text-secondary);">This will clear all your answers, highlights, and timer data. Your student name will be kept.</p>
+      <div class="btn-group" style="justify-content:flex-end;">
+        <button type="button" id="confirmCancelBtn" class="btn btn-secondary">Cancel</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-danger">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vocabulary Flip-Cards Modal -->
+  <div id="vocabModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <h3 style="margin:0;">🗂️ Unit 3 Vocabulary (14 Words)</h3>
+        <button type="button" id="closeVocabBtn" class="tool-btn">✕</button>
+      </div>
+      <div style="display:flex; justify-content:space-between; font-size:12.5px; color:var(--text-secondary); margin-top:6px;">
+        <span id="vocabCounter">Card 1 of 14</span>
+        <span id="vocabMastery">Mastered: 0 / 14</span>
+      </div>
+      <div id="flipScene" class="flip-scene" title="Tap card to flip">
+        <div id="flipCard" class="flip-card">
+          <div class="flip-face flip-front">
+            <div id="fcWord" style="font-size:26px; font-weight:800; color:var(--primary);"></div>
+            <div id="fcPos" style="font-size:13px; font-weight:700; color:var(--text-muted);"></div>
+            <button type="button" id="fcSpeakBtn" class="btn btn-secondary" style="padding:6px 14px; font-size:13px;">🔊 Listen (UK)</button>
+            <div style="font-size:11.5px; color:var(--text-muted); margin-top:6px;">Tap card to reveal definition</div>
+          </div>
+          <div class="flip-face flip-back">
+            <div id="fcDef" style="font-size:15px; font-weight:700;"></div>
+            <div id="fcContext" style="font-size:13px; font-style:italic; color:var(--text-secondary);"></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+        <div class="btn-group">
+          <button type="button" id="fcPrevBtn" class="btn btn-secondary" style="padding:7px 12px;">← Prev</button>
+          <button type="button" id="fcNextBtn" class="btn btn-secondary" style="padding:7px 12px;">Next →</button>
+          <button type="button" id="fcShuffleBtn" class="btn btn-secondary" style="padding:7px 12px;">🔀 Shuffle</button>
+        </div>
+        <button type="button" id="fcGotItBtn" class="btn btn-success" style="padding:7px 14px;">✓ Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Persistent Footer -->
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>By Teacher Hassani-Nejad</span>
+      <a class="telegram-pill" href="https://t.me/MohammadJavadH" target="_blank" rel="noopener">
+        ✈️ @MohammadJavadH
+      </a>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    /* ==========================================================================
+       1. CONSTANTS, GLOSSARY, PASSAGES & EXERCISE DATA
+       ========================================================================== */
+    const STORAGE_KEY = "mindset_fnd_u3_reading_v1";
+    const TOTAL_ITEMS = 38;
+
+    const GLOSSARY = [
+      { word: "questionnaire", pos: "(n.)", def: "a written set of questions used to collect information or opinions from people.", context: "Researchers recently gave 1,000 people a questionnaire about ‘Cities of The Future’." },
+      { word: "anxious", pos: "(adj.)", def: "worried and nervous about what might happen.", context: "Interestingly, a large number of people were anxious that they would become ‘dark, dangerous places’." },
+      { word: "predicted", pos: "(v.)", def: "said that something would happen in the future.", context: "This group also predicted an increase in the level of pollution." },
+      { word: "convenient", pos: "(adj.)", def: "easy to use, helpful, and saving time or effort.", context: "They believed that the cities of the future would offer a much more convenient way of living." },
+      { word: "uncertain", pos: "(adj.)", def: "not completely sure about something.", context: "A few people were uncertain; for example, they thought the size of apartments might reduce." },
+      { word: "reduce", pos: "(v.)", def: "to become smaller in size, amount, or number.", context: "They thought the size of apartments might reduce as the population of the city grew." },
+      { word: "spreading", pos: "(v.)", def: "causing an idea, belief, or news to reach more and more people.", context: "Online newspapers are also responsible for spreading this same belief." },
+      { word: "frequent", pos: "(adj.)", def: "happening often.", context: "Headlines such as ‘Global population rises – cities become crowded’ are becoming more frequent." },
+      { word: "occupy", pos: "(v.)", def: "to fill, cover, or use a space or area of land.", context: "50% of people now live in cities, even though cities only occupy 2% of the world’s land." },
+      { word: "traditional", pos: "(adj.)", def: "following old ways of living or customs that have existed for a long time.", context: "Some people are worried that traditional ways of life will be lost." },
+      { word: "intelligent", pos: "(adj.)", def: "clever, well-planned, and thoughtfully designed.", context: "The way to do this is through intelligent planning." },
+      { word: "architects", pos: "(n.)", def: "professionals whose job is to design buildings and plan cities.", context: "Architects have a big role to play in our future cities." },
+      { word: "unused", pos: "(adj.)", def: "empty or not currently being used for anything.", context: "Very stylish houses are built on small pieces of unused land." },
+      { word: "recycled", pos: "(adj.)", def: "processed from waste materials so it can be used again.", context: "Wood-like material made from recycled newspapers or old drink cartons." }
+    ];
+
+    const GLOSSARY_MAP = {};
+    GLOSSARY.forEach(g => { GLOSSARY_MAP[g.word.toLowerCase()] = g; });
+
+    // Sentences structured for accurate TTS highlighting, user highlighting, and evidence flashing
+    const PASSAGES = {
+      A: {
+        label: "Paragraph A",
+        sentences: [
+          { id: "A0", text: "Researchers recently gave 1,000 people a questionnaire about ‘Cities of The Future’." },
+          { id: "A1", text: "To answer the questions, the people had to imagine and describe what they thought our cities might look like in the year 2050." },
+          { id: "A2", part: 1, text: "Interestingly, a large number of people were anxious that they would become ‘dark, dangerous places’, which had endless traffic jams and very few green spaces." },
+          { id: "A3", text: "This group also predicted an increase in the level of pollution and thought people would always need to wear facemasks in order to breathe." },
+          { id: "A4", part: 2, text: "They also believed that it would be less safe to walk on the street as there would be ‘more stealing’ and other criminal behaviour." },
+          { id: "A5", text: "A smaller number thought cities might become a lot cleaner, and might be built from more interesting materials." },
+          { id: "A6", text: "They were also looking forward to new technology such as flying cars and moving pavements." },
+          { id: "A7", text: "In general, they believed that the cities of the future would offer a much more convenient way of living." },
+          { id: "A8", partSplit: true, prefix: "A few people were uncertain; for example, ", part3: "they thought the size of apartments might reduce as the population of the city grew,", mid: " but ", part4: "they also thought that public transport would become better.", text: "A few people were uncertain; for example, they thought the size of apartments might reduce as the population of the city grew, but they also thought that public transport would become better." }
+        ]
+      },
+      B: {
+        label: "Paragraph B",
+        sentences: [
+          { id: "B0", text: "What do the results from this questionnaire tell us?" },
+          { id: "B1", text: "In a way, we shouldn’t be amazed by the descriptions of the largest group." },
+          { id: "B2", text: "So many Hollywood films show cities of the future as frightening places." },
+          { id: "B3", text: "Online newspapers are also responsible for spreading this same belief." },
+          { id: "B4", text: "Headlines such as ‘Global population rises – cities become crowded’ are becoming more frequent." },
+          { id: "B5", text: "Journalists rarely discuss how future cities might be a good place to live." }
+        ]
+      },
+      C: {
+        label: "Paragraph C",
+        sentences: [
+          { id: "C0", text: "The facts are these: 50% of people now live in cities, even though cities only occupy 2% of the world’s land." },
+          { id: "C1", text: "By 2050, it is predicted that the number of people living there will rise to 70%." },
+          { id: "C2", text: "Some people are worried that villages in the countryside will become empty as everyone leaves for the city, and so traditional ways of life will be lost." },
+          { id: "C3", text: "This may be true, but we have to accept changes like this as part of human development." },
+          { id: "C4", text: "Rather than being negative, we should be hopeful that we can improve people’s lives as they move to cities." },
+          { id: "C5", text: "The way to do this is through intelligent planning." }
+        ]
+      },
+      D: {
+        label: "Paragraph D",
+        sentences: [
+          { id: "D0", text: "Architects have a big role to play in our future cities." },
+          { id: "D1", text: "In the past, the architects who were responsible for planning our cities often designed buildings that they were interested in; but now it is time for them to listen carefully to what people living in cities are asking for." },
+          { id: "D2", text: "In many countries around the world, people are choosing to have smaller families or to wait longer before they start a family." },
+          { id: "D3", text: "For this reason, not everyone needs a large house." },
+          { id: "D4", text: "Smaller and cheaper houses are what they need." },
+          { id: "D5", text: "But ‘small’ doesn’t have to be the same as ‘ugly’ or ‘boring’." },
+          { id: "D6", text: "Western architects could perhaps look at some of the architecture in Japanese cities, where very stylish houses are built on small pieces of unused land." }
+        ]
+      },
+      E: {
+        label: "Paragraph E",
+        sentences: [
+          { id: "E0", text: "And what might cities of the future be made from?" },
+          { id: "E1", text: "Engineering companies have produced some interesting new products, for example, wood-like material made from recycled newspapers or old drink cartons." },
+          { id: "E2", text: "One engineering team are even working on a project that uses mushrooms to create a hard building material." },
+          { id: "E3", text: "These new materials may seem strange, but we should remember that plastic was only invented in 1907 – at the time people thought that this was an unusual product, but now it is something we cannot manage without." },
+          { id: "E4", text: "Building a city of the future requires imagination and an open mind." }
+        ]
+      }
+    };
+
+    // Custom flat-vector SVGs for Exercise 1
+    const EX1_SVGS = [
+      // 1. Population
+      `<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+        <rect width="240" height="150" fill="#e0e7ff"/>
+        <rect x="14" y="34" width="38" height="86" rx="3" fill="#6366f1"/>
+        <rect x="58" y="18" width="44" height="102" rx="3" fill="#4f46e5"/>
+        <rect x="108" y="42" width="36" height="78" rx="3" fill="#818cf8"/>
+        <rect x="150" y="24" width="42" height="96" rx="3" fill="#4338ca"/>
+        <rect x="198" y="48" width="28" height="72" rx="3" fill="#6366f1"/>
+        <g fill="#c7d2fe">
+          <rect x="66" y="28" width="8" height="8"/><rect x="82" y="28" width="8" height="8"/>
+          <rect x="66" y="44" width="8" height="8"/><rect x="82" y="44" width="8" height="8"/>
+          <rect x="158" y="34" width="8" height="8"/><rect x="174" y="34" width="8" height="8"/>
+          <rect x="158" y="50" width="8" height="8"/><rect x="174" y="50" width="8" height="8"/>
+        </g>
+        <rect y="114" width="240" height="36" fill="#312e81"/>
+        <g fill="#f8fafc">
+          <circle cx="32" cy="108" r="8"/><path d="M20 132c0-9 5-14 12-14s12 5 12 14z"/>
+          <circle cx="64" cy="104" r="9"/><path d="M51 132c0-10 6-15 13-15s13 5 13 15z"/>
+          <circle cx="98" cy="109" r="8"/><path d="M86 132c0-9 5-13 12-13s12 4 12 13z"/>
+          <circle cx="132" cy="103" r="9"/><path d="M119 132c0-10 6-16 13-16s13 6 13 16z"/>
+          <circle cx="166" cy="108" r="8"/><path d="M154 132c0-9 5-14 12-14s12 5 12 14z"/>
+          <circle cx="202" cy="105" r="9"/><path d="M189 132c0-10 6-15 13-15s13 5 13 15z"/>
+        </g>
+      </svg>`,
+      // 2. Building materials
+      `<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+        <rect width="240" height="150" fill="#fef3c7"/>
+        <rect y="122" width="240" height="28" fill="#d97706" opacity="0.22"/>
+        <!-- Brick stack -->
+        <rect x="20" y="96" width="44" height="22" rx="3" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+        <rect x="66" y="96" width="44" height="22" rx="3" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+        <rect x="42" y="72" width="44" height="22" rx="3" fill="#b91c1c" stroke="#7f1d1d" stroke-width="2"/>
+        <!-- Timber beams -->
+        <rect x="128" y="88" width="90" height="16" rx="3" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+        <rect x="136" y="106" width="84" height="16" rx="3" fill="#d97706" stroke="#78350f" stroke-width="2"/>
+        <!-- Eco green block -->
+        <rect x="138" y="46" width="54" height="38" rx="5" fill="#16a34a" stroke="#166534" stroke-width="2"/>
+        <path d="M165 55c-8 4-11 12-7 18 7 1 14-4 15-12-3 2-6 4-9 5" fill="none" stroke="#dcfce7" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Trowel -->
+        <path d="M74 34l28 18-16 14-20-16z" fill="#94a3b8" stroke="#475569" stroke-width="2"/>
+        <path d="M68 42l-14-10" stroke="#78350f" stroke-width="5" stroke-linecap="round"/>
+      </svg>`,
+      // 3. Traffic jam
+      `<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+        <rect width="240" height="150" fill="#dbeafe"/>
+        <rect y="56" width="240" height="94" fill="#475569"/>
+        <line x1="0" y1="103" x2="240" y2="103" stroke="#facc15" stroke-width="3" stroke-dasharray="14 10"/>
+        <!-- Row 1 cars -->
+        <g transform="translate(14,66)">
+          <rect x="0" y="10" width="56" height="18" rx="5" fill="#ef4444"/>
+          <path d="M10 10l6-9h24l6 9z" fill="#fca5a5"/>
+          <circle cx="12" cy="28" r="5" fill="#0f172a"/><circle cx="44" cy="28" r="5" fill="#0f172a"/>
+          <circle cx="54" cy="18" r="3" fill="#fef08a"/>
+        </g>
+        <g transform="translate(86,66)">
+          <rect x="0" y="10" width="56" height="18" rx="5" fill="#3b82f6"/>
+          <path d="M10 10l6-9h24l6 9z" fill="#93c5fd"/>
+          <circle cx="12" cy="28" r="5" fill="#0f172a"/><circle cx="44" cy="28" r="5" fill="#0f172a"/>
+          <circle cx="3" cy="18" r="3.5" fill="#ff0000"/>
+        </g>
+        <g transform="translate(158,66)">
+          <rect x="0" y="10" width="56" height="18" rx="5" fill="#10b981"/>
+          <path d="M10 10l6-9h24l6 9z" fill="#a7f3d0"/>
+          <circle cx="12" cy="28" r="5" fill="#0f172a"/><circle cx="44" cy="28" r="5" fill="#0f172a"/>
+          <circle cx="3" cy="18" r="3.5" fill="#ff0000"/>
+        </g>
+        <!-- Row 2 cars -->
+        <g transform="translate(36,110)">
+          <rect x="0" y="10" width="56" height="18" rx="5" fill="#f59e0b"/>
+          <path d="M10 10l6-9h24l6 9z" fill="#fde68a"/>
+          <circle cx="12" cy="28" r="5" fill="#0f172a"/><circle cx="44" cy="28" r="5" fill="#0f172a"/>
+          <circle cx="3" cy="18" r="3.5" fill="#ff0000"/>
+        </g>
+        <g transform="translate(114,110)">
+          <rect x="0" y="10" width="56" height="18" rx="5" fill="#8b5cf6"/>
+          <path d="M10 10l6-9h24l6 9z" fill="#ddd6fe"/>
+          <circle cx="12" cy="28" r="5" fill="#0f172a"/><circle cx="44" cy="28" r="5" fill="#0f172a"/>
+          <circle cx="3" cy="18" r="3.5" fill="#ff0000"/>
+        </g>
+      </svg>`,
+      // 4. Pollution
+      `<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+        <rect width="240" height="150" fill="#cbd5e1"/>
+        <!-- Smog clouds -->
+        <g fill="#64748b" opacity="0.85">
+          <circle cx="72" cy="36" r="18"/><circle cx="96" cy="30" r="22"/><circle cx="126" cy="34" r="18"/>
+          <circle cx="154" cy="26" r="20"/><circle cx="182" cy="32" r="16"/>
+        </g>
+        <!-- Chimneys -->
+        <polygon points="44,130 50,56 64,56 70,130" fill="#475569"/>
+        <polygon points="88,130 94,52 108,52 114,130" fill="#334155"/>
+        <!-- Factory building -->
+        <rect x="26" y="96" width="110" height="44" fill="#1e293b"/>
+        <rect x="42" y="108" width="16" height="14" fill="#f59e0b"/>
+        <rect x="68" y="108" width="16" height="14" fill="#f59e0b"/>
+        <rect x="94" y="108" width="16" height="14" fill="#f59e0b"/>
+        <!-- City silhouette -->
+        <rect x="150" y="74" width="28" height="66" fill="#475569"/>
+        <rect x="184" y="88" width="32" height="52" fill="#334155"/>
+        <rect y="136" width="240" height="14" fill="#0f172a"/>
+      </svg>`,
+      // 5. New technology
+      `<svg viewBox="0 0 240 150" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyTech" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="100%" stop-color="#312e81"/>
+          </linearGradient>
+        </defs>
+        <rect width="240" height="150" fill="url(#skyTech)"/>
+        <!-- Glowing city -->
+        <rect x="16" y="96" width="26" height="54" fill="#1e293b"/>
+        <rect x="48" y="82" width="30" height="68" fill="#1e1b4b"/>
+        <rect x="164" y="86" width="28" height="64" fill="#1e1b4b"/>
+        <rect x="198" y="100" width="26" height="50" fill="#1e293b"/>
+        <!-- Flying car -->
+        <g transform="translate(64,54)">
+          <ellipse cx="56" cy="34" rx="44" ry="5" fill="#38bdf8" opacity="0.45"/>
+          <path d="M14 22c6-12 20-16 42-16s36 4 44 16l-6 8H20z" fill="#38bdf8"/>
+          <path d="M28 16c6-7 16-9 28-9s22 2 28 9z" fill="#e0f2fe"/>
+          <circle cx="28" cy="28" r="5" fill="#0284c7"/><circle cx="84" cy="28" r="5" fill="#0284c7"/>
+        </g>
+        <!-- Autonomous drone -->
+        <g transform="translate(162,24)">
+          <line x1="0" y1="8" x2="42" y2="8" stroke="#a5b4fc" stroke-width="2.5"/>
+          <rect x="13" y="4" width="16" height="9" rx="4" fill="#f8fafc"/>
+          <line x1="-4" y1="4" x2="10" y2="4" stroke="#38bdf8" stroke-width="2"/>
+          <line x1="32" y1="4" x2="46" y2="4" stroke="#38bdf8" stroke-width="2"/>
+        </g>
+      </svg>`
+    ];
+
+    const EX1_DATA = {
+      chips: ["population", "building materials", "traffic jam", "pollution", "new technology"],
+      answers: ["population", "building materials", "traffic jam", "pollution", "new technology"]
+    };
+
+    const EX2_DATA = [
+      { id: "q1", topic: "1. building materials", answer: "some people", fb: "A smaller number thought cities might be built from more interesting materials." },
+      { id: "q2", topic: "2. criminal behaviour", answer: "most people", fb: "A large number of people believed there would be ‘more stealing’ and other criminal behaviour." },
+      { id: "q3", topic: "3. new technology", answer: "some people", fb: "A smaller number were looking forward to new technology such as flying cars." },
+      { id: "q4", topic: "4. pollution", answer: "most people", fb: "This large group predicted an increase in the level of pollution." },
+      { id: "q5", topic: "5. population", answer: "not many people", fb: "A few people thought apartment size might reduce as the population grew." },
+      { id: "q6", topic: "6. traffic jams", answer: "most people", fb: "A large number of people were anxious about endless traffic jams." }
+    ];
+
+    const EX3_DATA = {
+      question: "How is the information in Paragraph A organised?",
+      options: [
+        "By describing all the negative things about future cities (e.g. crime) and then all the positive things (e.g. better public transport).",
+        "By the most popular answers to the questionnaire (i.e. which questions had the most answers).",
+        "By the topics in the questionnaire (e.g. transport problems, pollution, crime, etc.)."
+      ],
+      answer: 1,
+      fb: "Paragraph A moves from ‘a large number of people’ → ‘A smaller number’ → ‘A few people’."
+    };
+
+    const EX4_DATA = {
+      question: "1. What do the results of the questionnaire show?",
+      options: [
+        { letter: "A", text: "Most people feel worried rather than pleased about the way that cities will develop." },
+        { letter: "B", text: "People imagined that no one would use their own vehicles any more." },
+        { letter: "C", text: "People think that crime will be the worst problem that future cities will have." },
+        { letter: "D", text: "Some people believe that there will not be enough houses in the city for everyone." }
+      ],
+      answer: 0,
+      evidenceId: "A2",
+      fb: "Good! Paragraph A says ‘a large number of people were anxious’. Continue to Exercises 5 and 6 to verify why the other options are distractors."
+    };
+
+    const EX5_DATA = [
+      { id: "A", text: "A. Some people believe that there will not be enough houses in the city for everyone.", answer: "3" },
+      { id: "B", text: "B. People think that crime will be the worst problem that future cities will have.", answer: "2" },
+      { id: "C", text: "C. Most people feel worried rather than pleased about the way that cities will develop.", answer: "1" },
+      { id: "D", text: "D. People imagined that no one would use their own vehicle any more.", answer: "4" }
+    ];
+
+    const EX6_DATA = [
+      { id: "A", text: "A. Some people believe that there will not be enough houses in the city for everyone.", answer: "Incorrect", fb: "Part (3) says apartment size might reduce, not that there won’t be enough houses." },
+      { id: "B", text: "B. People think that crime will be the worst problem that future cities will have.", answer: "Incorrect", fb: "Part (2) mentions more crime, but never calls it the worst problem — watch out for superlative distractors!" },
+      { id: "C", text: "C. Most people feel worried rather than pleased about the way that cities will develop.", answer: "Correct", fb: "Part (1) says ‘a large number of people were anxious’, which matches ‘Most people feel worried’." },
+      { id: "D", text: "D. People imagined that no one would use their own vehicle any more.", answer: "Incorrect", fb: "Part (4) says public transport would improve, not that no one would use private vehicles." }
+    ];
+
+    const EX7_DATA = [
+      { id: "q1", text: "1. the duties and responsibilities of the people who design our cities", answer: "Paragraph D" },
+      { id: "q2", text: "2. the influence of cinema and the media on people’s view of the future", answer: "Paragraph B" },
+      { id: "q3", text: "3. the types of material that future buildings might be made from", answer: "Paragraph E" },
+      { id: "q4", text: "4. some information and opinions about people living in cities and living in the countryside", answer: "Paragraph C" }
+    ];
+
+    const EX8_DATA = [
+      {
+        id: "q1",
+        question: "1. What is the writer doing in Paragraph B?",
+        options: [
+          "Explaining why many people will probably prefer to live in cities in the future.",
+          "Giving a reason why many people feel negative about cities of the future.",
+          "Suggesting that newspapers show a more realistic view of future cities than films."
+        ],
+        answer: 1,
+        evidenceId: "B3",
+        hints: [
+          "Look at the sentences about Hollywood films and online newspapers in Paragraph B.",
+          "Notice the phrase ‘spreading this same belief’ — both films and newspapers reinforce the frightening, negative image."
+        ],
+        paraphrase: "frightening places / spreading this same belief ↔ reason why many people feel negative"
+      },
+      {
+        id: "q2",
+        question: "2. What point does the writer make in Paragraph C?",
+        options: [
+          "It is important to encourage some people to stay in their villages.",
+          "It is possible to maintain traditional village customs after moving to cities.",
+          "It is necessary to think in a creative way about city design."
+        ],
+        answer: 2,
+        evidenceId: "C5",
+        hints: [
+          "Focus on the last two sentences of Paragraph C (‘Rather than being negative...’).",
+          "The writer accepts that village life may change, and says we can improve city life through ‘intelligent planning’."
+        ],
+        paraphrase: "intelligent planning ↔ think in a creative way about city design"
+      },
+      {
+        id: "q3",
+        question: "3. Paragraph D: In the writer’s opinion, architects who are responsible for planning cities",
+        options: [
+          "often make houses that are unattractive.",
+          "must make buildings based on people’s needs.",
+          "should get experience by working in foreign cities."
+        ],
+        answer: 1,
+        evidenceId: "D1",
+        hints: [
+          "Read the second sentence of Paragraph D (‘In the past... but now it is time for them to...’).",
+          "Compare what architects did in the past with what they need to do now: ‘listen carefully to what people living in cities are asking for’."
+        ],
+        paraphrase: "listen carefully to what people ... are asking for ↔ make buildings based on people’s needs"
+      },
+      {
+        id: "q4",
+        question: "4. Paragraph E: The writer refers to the invention of plastic to make the point that",
+        options: [
+          "we can expect building materials to be very different in the future.",
+          "we must accept that good-quality materials take a long time to create.",
+          "we should use a variety of building materials to make our cities interesting."
+        ],
+        answer: 0,
+        evidenceId: "E3",
+        hints: [
+          "Read the sentence starting ‘These new materials may seem strange, but we should remember that plastic...’",
+          "Plastic seemed unusual at first, just like recycled paper and mushroom materials seem strange now — yet they can become normal future materials."
+        ],
+        paraphrase: "unusual product, now we cannot manage without ↔ expect building materials to be very different"
+      }
+    ];
+
+    const EX9_DATA = {
+      chips: ["certain", "impossible", "possible", "probable", "uncertain"],
+      items: [
+        { id: "q1", html: "1. We <span class='pred-underline'>could</span> see more robots in people's homes by 2050.", answer: "possible" },
+        { id: "q2", html: "2. There is a <span class='pred-underline'>very good chance</span> that there will be no more oil by 2050.", answer: "probable" },
+        { id: "q3", html: "3. Driverless cars <span class='pred-underline'>will</span> be very popular – but not with taxi drivers!", answer: "certain" },
+        { id: "q4", html: "4. There is <span class='pred-underline'>no possibility</span> of people living on Mars by 2050.", answer: "impossible" },
+        { id: "q5", html: "5. It is <span class='pred-underline'>not clear whether</span> in the future people would consider going back to the countryside from cities.", answer: "uncertain" }
+      ]
+    };
+
+    const EX10_DATA = {
+      chips: ["appear in the same order", "find information quickly", "the same information", "topic of each paragraph"],
+      items: [
+        { id: "q1", before: "1. For an IELTS Reading multiple choice task, first read the whole text quickly to get an idea of the ", after: ".", answer: "topic of each paragraph" },
+        { id: "q2", before: "2. Thinking about how a paragraph is organised can help you ", after: ".", answer: "find information quickly" },
+        { id: "q3", before: "3. Make sure the option you choose as correct provides exactly ", after: " as the text.", answer: "the same information" },
+        { id: "q4", before: "4. Remember that the options do not always ", after: " as the pieces of information in the text.", answer: "appear in the same order" }
+      ]
+    };
+
+    const EX_META = [
+      { num: 1, short: "Visual Match", total: 5 },
+      { num: 2, short: "Quick Scan", total: 6 },
+      { num: 3, short: "Organisation", total: 1 },
+      { num: 4, short: "Para A MCQ", total: 1 },
+      { num: 5, short: "Text Mapping", total: 4 },
+      { num: 6, short: "Verification", total: 4 },
+      { num: 7, short: "Skimming B–E", total: 4 },
+      { num: 8, short: "Exam MCQ B–E", total: 4 },
+      { num: 9, short: "Predictions", total: 5 },
+      { num: 10, short: "Summary", total: 4 }
+    ];
+
+    /* ==========================================================================
+       2. STATE MANAGEMENT & LOCALSTORAGE
+       ========================================================================== */
+    function defaultState() {
+      return {
+        studentName: "",
+        currentStep: 1, // 1..10, or 11 for Results
+        theme: "light",
+        scratchpad: "",
+        highlights: {}, // { sentenceId: true }
+        fontSize: 16,
+        relaxedSpacing: false,
+        highlighterMode: false,
+        selectedVoiceURI: "",
+        ttsRate: 1.0,
+        elapsedSeconds: 0,
+        hintsUsed: 0,
+        ex8HintLevel: { q1: 0, q2: 0, q3: 0, q4: 0 },
+        ex8Flagged: {},
+        masteredVocab: {},
+        answers: {
+          ex1: [null, null, null, null, null],
+          ex2: {},
+          ex3: null,
+          ex4: null,
+          ex5: {},
+          ex6: {},
+          ex7: {},
+          ex8: {},
+          ex9: {},
+          ex10: {}
+        },
+        checked: {
+          ex1: false, ex2: false, ex3: false, ex4: false, ex5: false,
+          ex6: false, ex7: false, ex8: false, ex9: false, ex10: false
+        }
+      };
+    }
+
+    let state = loadState();
+    let selectedChip = null; // transient selection for tap-to-place
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(defaultState(), parsed, {
+          answers: Object.assign(defaultState().answers, parsed.answers || {}),
+          checked: Object.assign(defaultState().checked, parsed.checked || {}),
+          ex8HintLevel: Object.assign(defaultState().ex8HintLevel, parsed.ex8HintLevel || {})
+        });
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* ignore quota errors */ }
+    }
+
+    // Active elapsed timer (1s tick while page visible)
+    setInterval(() => {
+      if (!document.hidden) {
+        state.elapsedSeconds += 1;
+        if (state.elapsedSeconds % 10 === 0) saveState();
+      }
+    }, 1000);
+
+    /* ==========================================================================
+       3. SCORING ENGINE
+       ========================================================================== */
+    function getExerciseScore(exNum) {
+      let score = 0;
+      if (exNum === 1) {
+        EX1_DATA.answers.forEach((ans, i) => { if (state.answers.ex1[i] === ans) score++; });
+      } else if (exNum === 2) {
+        EX2_DATA.forEach(item => { if (state.answers.ex2[item.id] === item.answer) score++; });
+      } else if (exNum === 3) {
+        if (state.answers.ex3 === EX3_DATA.answer) score = 1;
+      } else if (exNum === 4) {
+        if (state.answers.ex4 === EX4_DATA.answer) score = 1;
+      } else if (exNum === 5) {
+        EX5_DATA.forEach(item => { if (state.answers.ex5[item.id] === item.answer) score++; });
+      } else if (exNum === 6) {
+        EX6_DATA.forEach(item => { if (state.answers.ex6[item.id] === item.answer) score++; });
+      } else if (exNum === 7) {
+        EX7_DATA.forEach(item => { if (state.answers.ex7[item.id] === item.answer) score++; });
+      } else if (exNum === 8) {
+        EX8_DATA.forEach(item => { if (state.answers.ex8[item.id] === item.answer) score++; });
+      } else if (exNum === 9) {
+        EX9_DATA.items.forEach(item => { if (state.answers.ex9[item.id] === item.answer) score++; });
+      } else if (exNum === 10) {
+        EX10_DATA.items.forEach(item => { if (state.answers.ex10[item.id] === item.answer) score++; });
+      }
+      return score;
+    }
+
+    function getTotalScore() {
+      let sum = 0;
+      for (let i = 1; i <= 10; i++) sum += getExerciseScore(i);
+      return sum;
+    }
+
+    /* ==========================================================================
+       4. CROSS-BROWSER UK READ ALOUD ENGINE (en-GB)
+       ========================================================================== */
+    const TTS = {
+      voices: [],
+      isPlaying: false,
+      isPaused: false,
+      queue: [], // [{ id, text }]
+      currentIndex: 0,
+
+      rankVoice(v) {
+        const name = (v.name || "").toLowerCase();
+        const lang = (v.lang || "").toLowerCase();
+        const isUK = lang === "en-gb" || lang.startsWith("en_gb") || name.includes("uk") || name.includes("british");
+
+        if (isUK && (name.includes("online (natural)") || /\b(sonia|libby|ryan|thomas)\b/.test(name))) {
+          return { tier: 1, badge: "Natural UK" };
+        }
+        if (isUK && /\b(daniel|martha|serena|arthur|kate|oliver)\b/.test(name)) {
+          return { tier: 2, badge: "Natural UK" };
+        }
+        if (name.includes("google uk english")) {
+          return { tier: 3, badge: "UK Voice" };
+        }
+        if (isUK) {
+          return { tier: 4, badge: "UK Voice" };
+        }
+        if (lang.startsWith("en")) {
+          return { tier: 5, badge: "EN Voice" };
+        }
+        return { tier: 99, badge: "Voice" };
+      },
+
+      loadVoices() {
+        if (!("speechSynthesis" in window)) return;
+        const raw = window.speechSynthesis.getVoices() || [];
+        const ranked = raw.map(v => ({ voice: v, meta: this.rankVoice(v) }))
+          .filter(x => x.meta.tier <= 5)
+          .sort((a, b) => a.meta.tier - b.meta.tier || a.voice.name.localeCompare(b.voice.name));
+
+        this.voices = ranked;
+        if (!state.selectedVoiceURI && ranked.length > 0) {
+          state.selectedVoiceURI = ranked[0].voice.voiceURI;
+          saveState();
+        }
+        this.syncVoiceSelectors();
+      },
+
+      getSelectedVoice() {
+        if (!this.voices.length) return null;
+        const found = this.voices.find(x => x.voice.voiceURI === state.selectedVoiceURI);
+        return found || this.voices[0];
+      },
+
+      syncVoiceSelectors() {
+        const sel = this.getSelectedVoice();
+        document.querySelectorAll(".js-voice-select").forEach(selectEl => {
+          selectEl.innerHTML = "";
+          if (!this.voices.length) {
+            const opt = document.createElement("option");
+            opt.textContent = "Default UK";
+            selectEl.appendChild(opt);
+            return;
+          }
+          this.voices.forEach(item => {
+            const opt = document.createElement("option");
+            opt.value = item.voice.voiceURI;
+            opt.textContent = item.voice.name.replace(/Microsoft |Google |Online \(Natural\) - /gi, "");
+            if (sel && item.voice.voiceURI === sel.voice.voiceURI) opt.selected = true;
+            selectEl.appendChild(opt);
+          });
+        });
+        document.querySelectorAll(".js-voice-badge").forEach(b => {
+          b.textContent = sel ? sel.meta.badge : "UK Voice";
+        });
+      },
+
+      clearSpeakingHighlight() {
+        document.querySelectorAll(".sentence-span.tts-speaking").forEach(el => el.classList.remove("tts-speaking"));
+      },
+
+      speakSingleWord(word) {
+        if (!("speechSynthesis" in window)) return;
+        this.stop();
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(word);
+        const sel = this.getSelectedVoice();
+        if (sel) {
+          u.voice = sel.voice;
+          u.lang = sel.voice.lang;
+        } else {
+          u.lang = "en-GB";
+        }
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      },
+
+      playQueue(sentences, startIndex = 0) {
+        if (!("speechSynthesis" in window)) {
+          showToast("Speech synthesis is not supported in this browser.");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        this.queue = sentences;
+        this.currentIndex = startIndex;
+        this.isPlaying = true;
+        this.isPaused = false;
+        this.updateControlsUI();
+        this.speakCurrent();
+      },
+
+      speakCurrent() {
+        if (!this.isPlaying || this.isPaused) return;
+        if (this.currentIndex >= this.queue.length) {
+          this.stop();
+          return;
+        }
+        const item = this.queue[this.currentIndex];
+        this.clearSpeakingHighlight();
+        document.querySelectorAll(`.sentence-span[data-sid="${item.id}"]`).forEach(el => {
+          el.classList.add("tts-speaking");
+        });
+
+        const u = new SpeechSynthesisUtterance(item.text);
+        const sel = this.getSelectedVoice();
+        if (sel) {
+          u.voice = sel.voice;
+          u.lang = sel.voice.lang;
+        } else {
+          u.lang = "en-GB";
+        }
+        u.rate = state.ttsRate;
+
+        u.onend = () => {
+          if (this.isPlaying && !this.isPaused) {
+            this.currentIndex++;
+            this.speakCurrent();
+          }
+        };
+        u.onerror = () => {
+          if (this.isPlaying && !this.isPaused) {
+            this.stop();
+          }
+        };
+
+        window.speechSynthesis.speak(u);
+      },
+
+      pauseOrResume() {
+        if (!this.isPlaying) return;
+        if (!this.isPaused) {
+          this.isPaused = true;
+          window.speechSynthesis.cancel();
+          this.updateControlsUI();
+        } else {
+          this.isPaused = false;
+          this.updateControlsUI();
+          window.speechSynthesis.cancel();
+          this.speakCurrent();
+        }
+      },
+
+      stop() {
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        this.isPlaying = false;
+        this.isPaused = false;
+        this.currentIndex = 0;
+        this.clearSpeakingHighlight();
+        this.updateControlsUI();
+      },
+
+      updateControlsUI() {
+        document.querySelectorAll(".js-tts-play").forEach(btn => {
+          btn.classList.toggle("active", this.isPlaying && !this.isPaused);
+        });
+        document.querySelectorAll(".js-tts-pause").forEach(btn => {
+          btn.textContent = this.isPaused ? "▶ Resume" : "⏸ Pause";
+          btn.disabled = !this.isPlaying;
+        });
+      }
+    };
+
+    if ("speechSynthesis" in window) {
+      TTS.loadVoices();
+      window.speechSynthesis.onvoiceschanged = () => TTS.loadVoices();
+    }
+
+    /* ==========================================================================
+       5. PASSAGE RENDERING, GLOSSARY WRAPPING & COPY GUARD
+       ========================================================================== */
+    const GLOSSARY_REGEX = new RegExp(`\\b(${GLOSSARY.map(g => g.word).join("|")})\\b`, "gi");
+
+    function wrapGlossaryWords(text) {
+      return text.replace(GLOSSARY_REGEX, (match) => {
+        const key = match.toLowerCase();
+        return `<span class="glossary-word" data-word="${key}" tabindex="0" role="button">${match}</span>`;
+      });
+    }
+
+    function renderSentenceHTML(s, showNumberedParts) {
+      const hlClass = state.highlights[s.id] ? " user-highlighted" : "";
+      if (showNumberedParts && s.part) {
+        return `<span class="sentence-span${hlClass}" data-sid="${s.id}"><span class="part-badge">${s.part}</span><span class="part-span" data-part="${s.part}">${wrapGlossaryWords(s.text)}</span></span> `;
+      }
+      if (showNumberedParts && s.partSplit) {
+        return `<span class="sentence-span${hlClass}" data-sid="${s.id}">${wrapGlossaryWords(s.prefix)}<span class="part-badge">3</span><span class="part-span" data-part="3">${wrapGlossaryWords(s.part3)}</span>${wrapGlossaryWords(s.mid)}<span class="part-badge">4</span><span class="part-span" data-part="4">${wrapGlossaryWords(s.part4)}</span></span> `;
+      }
+      return `<span class="sentence-span${hlClass}" data-sid="${s.id}">${wrapGlossaryWords(s.text)}</span> `;
+    }
+
+    function buildPassagePaneHTML(paraKeys, showNumberedParts) {
+      const parasHTML = paraKeys.map(k => {
+        const p = PASSAGES[k];
+        return `
+          <div class="passage-para">
+            <div class="passage-heading">${p.label}</div>
+            <p style="margin:0;">${p.sentences.map(s => renderSentenceHTML(s, showNumberedParts)).join("")}</p>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="passage-toolbar">
+          <div class="toolbar-row">
+            <button type="button" class="tool-btn js-tts-play" title="Read aloud in UK English">▶ Play</button>
+            <button type="button" class="tool-btn js-tts-pause" disabled>⏸ Pause</button>
+            <button type="button" class="tool-btn js-tts-stop">⏹ Stop</button>
+            <button type="button" class="tool-btn js-rate-btn ${state.ttsRate === 0.8 ? "active" : ""}" data-rate="0.8">0.8x</button>
+            <button type="button" class="tool-btn js-rate-btn ${state.ttsRate === 1.0 ? "active" : ""}" data-rate="1.0">1.0x</button>
+            <button type="button" class="tool-btn js-rate-btn ${state.ttsRate === 1.15 ? "active" : ""}" data-rate="1.15">1.15x</button>
+          </div>
+          <div class="toolbar-row">
+            <select class="voice-select js-voice-select" aria-label="Select UK Voice"></select>
+            <span class="voice-badge js-voice-badge">UK Voice</span>
+            <button type="button" class="tool-btn js-font-dec" title="Decrease font size">A-</button>
+            <button type="button" class="tool-btn js-font-inc" title="Increase font size">A+</button>
+            <button type="button" class="tool-btn js-spacing-btn ${state.relaxedSpacing ? "active" : ""}">
+              ${state.relaxedSpacing ? "Relaxed" : "Normal"}
+            </button>
+            <button type="button" class="tool-btn js-hl-toggle ${state.highlighterMode ? "highlight-on" : ""}">
+              🖍 Highlight
+            </button>
+            <button type="button" class="tool-btn js-hl-clear" title="Clear highlights">Clear</button>
+          </div>
+        </div>
+        <div class="passage-scroll reading-passage-guard ${state.highlighterMode ? "highlighter-active" : ""}">
+          ${parasHTML}
+        </div>
+      `;
+    }
+
+    function wirePassageToolbar(container, paraKeys) {
+      const sentences = [];
+      paraKeys.forEach(k => PASSAGES[k].sentences.forEach(s => sentences.push(s)));
+
+      container.querySelectorAll(".js-tts-play").forEach(btn => {
+        btn.addEventListener("click", () => TTS.playQueue(sentences, 0));
+      });
+      container.querySelectorAll(".js-tts-pause").forEach(btn => {
+        btn.addEventListener("click", () => TTS.pauseOrResume());
+      });
+      container.querySelectorAll(".js-tts-stop").forEach(btn => {
+        btn.addEventListener("click", () => TTS.stop());
+      });
+      container.querySelectorAll(".js-rate-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.ttsRate = parseFloat(btn.dataset.rate);
+          saveState();
+          document.querySelectorAll(".js-rate-btn").forEach(b => b.classList.toggle("active", parseFloat(b.dataset.rate) === state.ttsRate));
+          if (TTS.isPlaying && !TTS.isPaused) {
+            window.speechSynthesis.cancel();
+            TTS.speakCurrent();
+          }
+        });
+      });
+      container.querySelectorAll(".js-voice-select").forEach(sel => {
+        sel.addEventListener("change", () => {
+          state.selectedVoiceURI = sel.value;
+          saveState();
+          TTS.syncVoiceSelectors();
+        });
+      });
+      container.querySelectorAll(".js-font-dec").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.fontSize = Math.max(13, state.fontSize - 1);
+          applyReadingComfort();
+          saveState();
+        });
+      });
+      container.querySelectorAll(".js-font-inc").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.fontSize = Math.min(22, state.fontSize + 1);
+          applyReadingComfort();
+          saveState();
+        });
+      });
+      container.querySelectorAll(".js-spacing-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.relaxedSpacing = !state.relaxedSpacing;
+          applyReadingComfort();
+          saveState();
+          document.querySelectorAll(".js-spacing-btn").forEach(b => {
+            b.classList.toggle("active", state.relaxedSpacing);
+            b.textContent = state.relaxedSpacing ? "Relaxed" : "Normal";
+          });
+        });
+      });
+      container.querySelectorAll(".js-hl-toggle").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.highlighterMode = !state.highlighterMode;
+          saveState();
+          document.querySelectorAll(".js-hl-toggle").forEach(b => b.classList.toggle("highlight-on", state.highlighterMode));
+          document.querySelectorAll(".passage-scroll").forEach(p => p.classList.toggle("highlighter-active", state.highlighterMode));
+        });
+      });
+      container.querySelectorAll(".js-hl-clear").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.highlights = {};
+          saveState();
+          document.querySelectorAll(".sentence-span.user-highlighted").forEach(el => el.classList.remove("user-highlighted"));
+          showToast("Highlights cleared");
+        });
+      });
+
+      // Sentence highlight click (ignore glossary word clicks)
+      container.querySelectorAll(".sentence-span").forEach(span => {
+        span.addEventListener("click", (e) => {
+          if (e.target.classList.contains("glossary-word")) return;
+          if (!state.highlighterMode) return;
+          const sid = span.dataset.sid;
+          if (state.highlights[sid]) delete state.highlights[sid];
+          else state.highlights[sid] = true;
+          saveState();
+          document.querySelectorAll(`.sentence-span[data-sid="${sid}"]`).forEach(el => {
+            el.classList.toggle("user-highlighted", !!state.highlights[sid]);
+          });
+        });
+      });
+
+      // Glossary word click
+      container.querySelectorAll(".glossary-word").forEach(wordEl => {
+        wordEl.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openGlossaryPopover(wordEl.dataset.word, wordEl);
+        });
+      });
+
+      TTS.syncVoiceSelectors();
+      TTS.updateControlsUI();
+    }
+
+    function applyReadingComfort() {
+      document.documentElement.style.setProperty("--passage-font-size", state.fontSize + "px");
+      document.documentElement.style.setProperty("--passage-line-height", state.relaxedSpacing ? "2.05" : "1.75");
+    }
+
+    function flashEvidence(selector) {
+      // If mobile and drawer is closed, open drawer to show evidence clearly
+      if (window.innerWidth < 900) {
+        openMobileDrawer();
+      }
+      setTimeout(() => {
+        const els = document.querySelectorAll(selector);
+        els.forEach(el => {
+          el.classList.remove("evidence-flash");
+          void el.offsetWidth;
+          el.classList.add("evidence-flash");
+          el.scrollIntoView({ behavior: "smooth", block: "center" });
+          setTimeout(() => el.classList.remove("evidence-flash"), 2600);
+        });
+      }, window.innerWidth < 900 ? 120 : 20);
+    }
+
+    /* ==========================================================================
+       6. OPTIONAL COUNTDOWN TIMERS (EX 7 SKIMMING & EX 8 EXAM)
+       ========================================================================== */
+    let activeCountdownInterval = null;
+    let timerState = {
+      ex7: { remaining: 120, running: false },
+      ex8: { remaining: 600, running: false }
+    };
+
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function toggleCountdown(key) {
+      const t = timerState[key];
+      if (t.running) {
+        t.running = false;
+        clearInterval(activeCountdownInterval);
+      } else {
+        clearInterval(activeCountdownInterval);
+        timerState.ex7.running = false;
+        timerState.ex8.running = false;
+        t.running = true;
+        activeCountdownInterval = setInterval(() => {
+          if (t.remaining > 0) {
+            t.remaining--;
+            const disp = document.getElementById(`timerDisplay_${key}`);
+            if (disp) disp.textContent = formatMMSS(t.remaining);
+          } else {
+            t.running = false;
+            clearInterval(activeCountdownInterval);
+            showToast("⏰ Time is up!");
+            renderApp();
+          }
+        }, 1000);
+      }
+      renderApp();
+    }
+
+    function resetCountdown(key, defaultSec) {
+      clearInterval(activeCountdownInterval);
+      timerState[key] = { remaining: defaultSec, running: false };
+      renderApp();
+    }
+
+    /* ==========================================================================
+       7. RENDER EXERCISES 1–10 & RESULTS
+       ========================================================================== */
+    function renderApp() {
+      TTS.stop();
+      selectedChip = null;
+      closeGlossaryPopover();
+
+      // Update Header
+      document.getElementById("headerStudentName").textContent = state.studentName.trim() || "Add Name";
+      const totalScore = getTotalScore();
+      document.getElementById("liveScoreText").textContent = `Score: ${totalScore} / ${TOTAL_ITEMS}`;
+      document.getElementById("stepIndicatorText").textContent = state.currentStep <= 10 ? `Exercise ${state.currentStep} of 10` : "Unit 3 Results";
+
+      const checkedCount = Object.values(state.checked).filter(Boolean).length;
+      document.getElementById("progressFill").style.width = `${Math.round((checkedCount / 10) * 100)}%`;
+
+      // Render Stepper Pills
+      const stepper = document.getElementById("stepperPills");
+      stepper.innerHTML = "";
+      for (let i = 1; i <= 10; i++) {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "step-pill" + (state.currentStep === i ? " current" : "") + (state.checked[`ex${i}`] ? " done" : "");
+        pill.textContent = `Ex ${i}`;
+        pill.addEventListener("click", () => { state.currentStep = i; saveState(); renderApp(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+        stepper.appendChild(pill);
+      }
+      const resPill = document.createElement("button");
+      resPill.type = "button";
+      resPill.className = "step-pill" + (state.currentStep === 11 ? " current" : "");
+      resPill.textContent = "🏆 Results";
+      resPill.addEventListener("click", () => { state.currentStep = 11; saveState(); renderApp(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      stepper.appendChild(resPill);
+
+      // Show/Hide Mobile Peek FAB
+      const isPassageEx = [2, 3, 4, 5, 6, 7, 8].includes(state.currentStep);
+      document.getElementById("peekPassageFab").classList.toggle("show-fab", isPassageEx);
+
+      const main = document.getElementById("appMain");
+      main.innerHTML = "";
+
+      if (state.currentStep === 1) renderEx1(main);
+      else if (state.currentStep === 2) renderEx2(main);
+      else if (state.currentStep === 3) renderEx3(main);
+      else if (state.currentStep === 4) renderEx4(main);
+      else if (state.currentStep === 5) renderEx5(main);
+      else if (state.currentStep === 6) renderEx6(main);
+      else if (state.currentStep === 7) renderEx7(main);
+      else if (state.currentStep === 8) renderEx8(main);
+      else if (state.currentStep === 9) renderEx9(main);
+      else if (state.currentStep === 10) renderEx10(main);
+      else renderResults(main);
+
+      // Populate Mobile Drawer if passage exercise
+      if (isPassageEx) {
+        const paraKeys = state.currentStep <= 6 ? ["A"] : ["B", "C", "D", "E"];
+        const showParts = state.currentStep === 5 || state.currentStep === 6;
+        const drawerHost = document.getElementById("drawerPassageHost");
+        drawerHost.innerHTML = buildPassagePaneHTML(paraKeys, showParts);
+        wirePassageToolbar(drawerHost, paraKeys);
+      }
+    }
+
+    function navFooterHTML(exNum) {
+      const checked = state.checked[`ex${exNum}`];
+      const nextLabel = exNum < 10 ? `Next: Ex ${exNum + 1} →` : "🏆 View Results →";
+      return `
+        <div class="action-bar">
+          <div class="btn-group">
+            ${exNum > 1 ? `<button type="button" class="btn btn-secondary js-prev-ex">← Previous</button>` : ""}
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-secondary js-retry-ex">↺ Retry</button>
+            <button type="button" class="btn btn-primary js-check-ex">${checked ? "✓ Checked" : "Check Answers"}</button>
+            <button type="button" class="btn btn-success js-next-ex">${nextLabel}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function wireNavFooter(container, exNum, onCheck, onRetry) {
+      const prev = container.querySelector(".js-prev-ex");
+      if (prev) prev.addEventListener("click", () => { state.currentStep = exNum - 1; saveState(); renderApp(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      const next = container.querySelector(".js-next-ex");
+      if (next) next.addEventListener("click", () => { state.currentStep = exNum + 1; saveState(); renderApp(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      container.querySelector(".js-check-ex").addEventListener("click", onCheck);
+      container.querySelector(".js-retry-ex").addEventListener("click", onRetry);
+    }
+
+    /* --- EXERCISE 1: Pre-Reading Visual Match --- */
+    function renderEx1(main) {
+      const checked = state.checked.ex1;
+      const ans = state.answers.ex1;
+      const usedSet = new Set(ans.filter(Boolean));
+
+      const welcomeHTML = `
+        <div class="card welcome-card">
+          <div class="welcome-grid">
+            <div>
+              <h2 style="margin:0 0 4px; font-size:18px;">Welcome to Unit 3: Cities of the Future</h2>
+              <p style="margin:0; font-size:13.5px; color:var(--text-secondary);">10 interactive IELTS Reading exercises (38 items) • Auto-saved offline</p>
+            </div>
+            <div class="name-input-group">
+              <input type="text" id="welcomeNameInput" class="text-input" placeholder="Enter your full name..." value="${escapeHTML(state.studentName)}" />
+              <button type="button" id="welcomeSaveNameBtn" class="btn btn-primary" style="padding:9px 14px;">Save</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const chipsHTML = EX1_DATA.chips.map(c => {
+        const isUsed = usedSet.has(c);
+        return `<button type="button" class="word-chip js-ex1-chip ${isUsed ? "used" : ""}" data-chip="${c}">${c}</button>`;
+      }).join("");
+
+      const cardsHTML = EX1_SVGS.map((svg, idx) => {
+        const val = ans[idx];
+        const isRight = checked && val === EX1_DATA.answers[idx];
+        const isWrong = checked && val !== EX1_DATA.answers[idx];
+        return `
+          <div class="visual-card ${isRight ? "correct" : isWrong ? "incorrect" : ""}">
+            <div style="font-size:12px; font-weight:800; color:var(--text-muted); align-self:flex-start;">Picture ${idx + 1}</div>
+            <div class="visual-svg-wrap">${svg}</div>
+            <div class="drop-slot js-ex1-slot ${val ? "filled" : ""} ${isRight ? "correct" : isWrong ? "incorrect" : ""}" data-idx="${idx}" tabindex="0" role="button">
+              ${val ? val : "Tap to place topic"}
+            </div>
+            ${isWrong ? `<div style="font-size:12px; font-weight:700; color:var(--danger);">Answer: ${EX1_DATA.answers[idx]}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      main.innerHTML = welcomeHTML + `
+        <div class="card">
+          <div class="ex-header">
+            <div>
+              <span class="ex-badge">Exercise 1 • 5 items</span>
+              <h1 class="ex-title">Pre-Reading Visual Match</h1>
+              <p class="ex-instruction question-prompt-guard">In this unit, you will read a text called ‘Cities of the future’. In the text, there are some opinions given about problems our societies may face. Match the topics with the correct pictures.</p>
+            </div>
+          </div>
+          <div class="chip-bank">${chipsHTML}</div>
+          <div class="visual-grid">${cardsHTML}</div>
+          ${navFooterHTML(1)}
+        </div>
+      `;
+
+      document.getElementById("welcomeSaveNameBtn").addEventListener("click", () => {
+        state.studentName = document.getElementById("welcomeNameInput").value.trim();
+        saveState();
+        document.getElementById("headerStudentName").textContent = state.studentName || "Add Name";
+        showToast("Student name saved!");
+      });
+
+      main.querySelectorAll(".js-ex1-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedChip = btn.dataset.chip;
+          main.querySelectorAll(".js-ex1-chip").forEach(b => b.classList.toggle("selected", b.dataset.chip === selectedChip));
+        });
+      });
+
+      main.querySelectorAll(".js-ex1-slot").forEach(slot => {
+        slot.addEventListener("click", () => {
+          const idx = parseInt(slot.dataset.idx, 10);
+          if (selectedChip) {
+            // remove chip from any other slot first
+            state.answers.ex1 = state.answers.ex1.map(v => v === selectedChip ? null : v);
+            state.answers.ex1[idx] = selectedChip;
+            state.checked.ex1 = false;
+            saveState();
+            renderApp();
+          } else if (state.answers.ex1[idx]) {
+            state.answers.ex1[idx] = null;
+            state.checked.ex1 = false;
+            saveState();
+            renderApp();
+          } else {
+            showToast("Tap a topic chip above first!");
+          }
+        });
+      });
+
+      wireNavFooter(main, 1,
+        () => { state.checked.ex1 = true; saveState(); renderApp(); },
+        () => { state.answers.ex1 = [null, null, null, null, null]; state.checked.ex1 = false; saveState(); renderApp(); }
+      );
+    }
+
+    /* --- EXERCISE 2: Quick Scan — Paragraph A --- */
+    function renderEx2(main) {
+      const checked = state.checked.ex2;
+      const opts = ["most people", "some people", "not many people"];
+
+      const qHTML = EX2_DATA.map(item => {
+        const val = state.answers.ex2[item.id];
+        const isRight = checked && val === item.answer;
+        const isWrong = checked && val !== item.answer;
+        return `
+          <div class="q-item ${isRight ? "correct" : isWrong ? "incorrect" : ""}">
+            <div class="q-text question-prompt-guard" style="margin-bottom:10px;">${item.topic}</div>
+            <div class="pill-group">
+              ${opts.map(o => {
+                let cls = "choice-pill js-ex2-opt";
+                if (val === o) cls += " selected";
+                if (checked && o === item.answer) cls += " correct-ans";
+                else if (checked && val === o && o !== item.answer) cls += " wrong-ans";
+                return `<button type="button" class="${cls}" data-id="${item.id}" data-val="${o}">${o}</button>`;
+              }).join("")}
+            </div>
+            ${checked ? `<div class="feedback-line ${isRight ? "ok" : "err"}"><span>${isRight ? "✓ Correct!" : `✕ Answer: ${item.answer}.`} ${item.fb}</span></div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      renderSplitExercise(main, ["A"], false, 2, "Quick Scan — Paragraph A", "6 items",
+        "Quickly read the first paragraph of the text ‘Cities of the future’. How many people talked about each of these topics in the questionnaire? Choose the correct answers.",
+        qHTML,
+        () => { state.checked.ex2 = true; saveState(); renderApp(); },
+        () => { state.answers.ex2 = {}; state.checked.ex2 = false; saveState(); renderApp(); }
+      );
+
+      main.querySelectorAll(".js-ex2-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.answers.ex2[btn.dataset.id] = btn.dataset.val;
+          state.checked.ex2 = false;
+          saveState();
+          renderApp();
+        });
+      });
+    }
+
+    /* --- EXERCISE 3: Paragraph Organisation --- */
+    function renderEx3(main) {
+      const checked = state.checked.ex3;
+      const val = state.answers.ex3;
+      const isRight = checked && val === EX3_DATA.answer;
+
+      const qHTML = `
+        <div class="tip-box">
+          <strong>💡 IELTS Reading Tip</strong>
+          In IELTS Reading multiple choice questions, you may be asked questions about either the whole text or a paragraph. Try to think about how the information in the paragraph is organised. This will help you to quickly find the information you need.
+        </div>
+        <div class="q-item ${checked ? (isRight ? "correct" : "incorrect") : ""}">
+          <div class="q-text question-prompt-guard" style="margin-bottom:12px;">${EX3_DATA.question}</div>
+          <div class="mcq-options">
+            ${EX3_DATA.options.map((opt, idx) => {
+              let cls = "mcq-card js-ex3-opt";
+              if (val === idx) cls += " selected";
+              if (checked && idx === EX3_DATA.answer) cls += " correct-ans";
+              else if (checked && val === idx && idx !== EX3_DATA.answer) cls += " wrong-ans";
+              return `<button type="button" class="${cls}" data-idx="${idx}"><span class="mcq-letter">${idx + 1}</span><span>${opt}</span></button>`;
+            }).join("")}
+          </div>
+          ${checked ? `<div class="feedback-line ${isRight ? "ok" : "err"}"><span>${isRight ? "✓ Correct!" : "✕ Not quite."} ${EX3_DATA.fb}</span></div>` : ""}
+        </div>
+      `;
+
+      renderSplitExercise(main, ["A"], false, 3, "Paragraph Organisation", "1 item",
+        "Read Paragraph A again and think about how the writer organises the questionnaire results.",
+        qHTML,
+        () => { state.checked.ex3 = true; saveState(); renderApp(); },
+        () => { state.answers.ex3 = null; state.checked.ex3 = false; saveState(); renderApp(); }
+      );
+
+      main.querySelectorAll(".js-ex3-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.answers.ex3 = parseInt(btn.dataset.idx, 10);
+          state.checked.ex3 = false;
+          saveState();
+          renderApp();
+        });
+      });
+    }
+
+    /* --- EXERCISE 4: Paragraph A Multiple Choice --- */
+    function renderEx4(main) {
+      const checked = state.checked.ex4;
+      const val = state.answers.ex4;
+      const isRight = checked && val === EX4_DATA.answer;
+
+      const qHTML = `
+        <div class="q-item ${checked ? (isRight ? "correct" : "incorrect") : ""}">
+          <div class="q-text question-prompt-guard" style="margin-bottom:12px;">${EX4_DATA.question}</div>
+          <div class="mcq-options">
+            ${EX4_DATA.options.map((opt, idx) => {
+              let cls = "mcq-card js-ex4-opt";
+              if (val === idx) cls += " selected";
+              if (checked && idx === EX4_DATA.answer) cls += " correct-ans";
+              else if (checked && val === idx && idx !== EX4_DATA.answer) cls += " wrong-ans";
+              return `<button type="button" class="${cls}" data-idx="${idx}"><span class="mcq-letter">${opt.letter}</span><span>${opt.text}</span></button>`;
+            }).join("")}
+          </div>
+          ${checked ? `
+            <div class="feedback-line ${isRight ? "ok" : "err"}">
+              <span>${isRight ? "✓ Correct!" : "✕ Answer: A."} ${EX4_DATA.fb}</span>
+              <button type="button" class="locate-btn js-locate-ex4">📍 Locate Evidence</button>
+            </div>
+          ` : ""}
+        </div>
+      `;
+
+      renderSplitExercise(main, ["A"], false, 4, "Paragraph A Multiple Choice", "1 item",
+        "Read Paragraph A again carefully and choose the correct answer to the question.",
+        qHTML,
+        () => { state.checked.ex4 = true; saveState(); renderApp(); },
+        () => { state.answers.ex4 = null; state.checked.ex4 = false; saveState(); renderApp(); }
+      );
+
+      main.querySelectorAll(".js-ex4-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.answers.ex4 = parseInt(btn.dataset.idx, 10);
+          state.checked.ex4 = false;
+          saveState();
+          renderApp();
+        });
+      });
+
+      const loc = main.querySelector(".js-locate-ex4");
+      if (loc) loc.addEventListener("click", () => flashEvidence(`.sentence-span[data-sid="${EX4_DATA.evidenceId}"]`));
+    }
+
+    /* --- EXERCISE 5: Distractor-to-Text Mapping --- */
+    function renderEx5(main) {
+      const checked = state.checked.ex5;
+      const parts = ["1", "2", "3", "4"];
+
+      const qHTML = `
+        <div class="tip-box">
+          <strong>💡 IELTS Multiple Choice Strategy</strong>
+          Each option (A, B, C, D) is usually connected to a piece of information in the same paragraph; only one option says exactly the same thing as the text; three options say something slightly different; and the options do NOT always come in the same order as the text.
+        </div>
+        ${EX5_DATA.map(item => {
+          const val = state.answers.ex5[item.id];
+          const isRight = checked && val === item.answer;
+          const isWrong = checked && val !== item.answer;
+          return `
+            <div class="q-item ${isRight ? "correct" : isWrong ? "incorrect" : ""}">
+              <div class="q-text question-prompt-guard" style="margin-bottom:10px;">${item.text}</div>
+              <div class="pill-group">
+                ${parts.map(p => {
+                  let cls = "choice-pill js-ex5-opt";
+                  if (val === p) cls += " selected";
+                  if (checked && p === item.answer) cls += " correct-ans";
+                  else if (checked && val === p && p !== item.answer) cls += " wrong-ans";
+                  return `<button type="button" class="${cls}" data-id="${item.id}" data-val="${p}">Part (${p})</button>`;
+                }).join("")}
+              </div>
+              ${checked ? `
+                <div class="feedback-line ${isRight ? "ok" : "err"}">
+                  <span>${isRight ? "✓ Correct!" : `✕ Relates to Part (${item.answer}).`}</span>
+                  <button type="button" class="locate-btn js-locate-part" data-part="${item.answer}">📍 Locate Part (${item.answer})</button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+        }).join("")}
+      `;
+
+      renderSplitExercise(main, ["A"], true, 5, "Distractor-to-Text Mapping", "4 items",
+        "Which of the numbered parts in bold (1–4) in Paragraph A do the options A–D relate to? Match the options and the numbered parts.",
+        qHTML,
+        () => { state.checked.ex5 = true; saveState(); renderApp(); },
+        () => { state.answers.ex5 = {}; state.checked.ex5 = false; saveState(); renderApp(); }
+      );
+
+      main.querySelectorAll(".js-ex5-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.answers.ex5[btn.dataset.id] = btn.dataset.val;
+          state.checked.ex5 = false;
+          saveState();
+          renderApp();
+        });
+      });
+      main.querySelectorAll(".js-locate-part").forEach(btn => {
+        btn.addEventListener("click", () => flashEvidence(`.part-span[data-part="${btn.dataset.part}"]`));
+      });
+    }
+
+    /* --- EXERCISE 6: Option Verification --- */
+    function renderEx6(main) {
+      const checked = state.checked.ex6;
+      const opts = ["Correct", "Incorrect"];
+
+      const qHTML = EX6_DATA.map(item => {
+        const val = state.answers.ex6[item.id];
+        const isRight = checked && val === item.answer;
+        const isWrong = checked && val !== item.answer;
+        return `
+          <div class="q-item ${isRight ? "correct" : isWrong ? "incorrect" : ""}">
+            <div class="q-text question-prompt-guard" style="margin-bottom:10px;">${item.text}</div>
+            <div class="pill-group">
+              ${opts.map(o => {
+                let cls = "choice-pill js-ex6-opt";
+                if (val === o) cls += " selected";
+                if (checked && o === item.answer) cls += " correct-ans";
+                else if (checked && val === o && o !== item.answer) cls += " wrong-ans";
+                return `<button type="button" class="${cls}" data-id="${item.id}" data-val="${o}">${o}</button>`;
+              }).join("")}
+            </div>
+            ${checked ? `<div class="feedback-line ${isRight ? "ok" : "err"}"><span>${isRight ? "✓ Correct!" : `✕ Answer: ${item.answer}.`} ${item.fb}</span></div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      renderSplitExercise(main, ["A"], true, 6, "Option Verification — Correct or Incorrect", "4 items",
+        "Read Paragraph A again. Which of the options A–D is correct? Choose Correct or Incorrect for each option.",
+        qHTML,
+        () => { state.checked.ex6 = true; saveState(); renderApp(); },
+        () => { state.answers.ex6 = {}; state.checked.ex6 = false; saveState(); renderApp(); }
+      );
+
+      main.querySelectorAll(".js-ex6-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.answers.ex6[btn.dataset.id] = btn.dataset.val;
+          state.checked.ex6 = false;
+          saveState();
+          renderApp();
+        });
+      });
+    }
+
+    /* --- EXERCISE 7: Skimming Paragraphs B–E --- */
+    function renderEx7(main) {
+      const checked = state.checked.ex7;
+      const paras = ["Paragraph B", "Paragraph C", "Paragraph D", "Paragraph E"];
+
+      const qHTML = `
+        <div class="tip-box">
+          <strong>💡 IELTS Skimming Tip</strong>
+          In an IELTS Reading test, it is a good idea to very quickly skim through a text to get a general idea of the overall topic, and also the particular topics of each paragraph.
+        </div>
+        <div class="timer-bar">
+          <div>📄 ~378 words • Target: ~200 WPM</div>
+          <div class="btn-group" style="align-items:center;">
+            <span>⏱ <span id="timerDisplay_ex7">${formatMMSS(timerState.ex7.remaining)}</span></span>
+            <button type="button" class="tool-btn js-t7-toggle">${timerState.ex7.running ? "⏸ Pause" : "▶ Start 2:00"}</button>
+            <button type="button" class="tool-btn js-t7-reset">↺ Reset</button>
+          </div>
+        </div>
+        ${EX7_DATA.map(item => {
+          const val = state.answers.ex7[item.id];
+          const isRight = checked && val === item.answer;
+          const isWrong = checked && val !== item.answer;
+          return `
+            <div class="q-item ${isRight ? "correct" : isWrong ? "incorrect" : ""}">
+              <div class="q-text question-prompt-guard" style="margin-bottom:10px;">${item.text}</div>
+              <div class="pill-group">
+                ${paras.map(p => {
+                  let cls = "choice-pill js-ex7-opt";
+                  if (val === p) cls += " selected";
+                  if (checked && p === item.answer) cls += " correct-ans";
+                  else if (checked && val === p && p !== item.answer) cls += " wrong-ans";
+                  return `<button type="button" class="${cls}" data-id="${item.id}" data-val="${p}">${p}</button>`;
+                }).join("")}
+              </div>
+              ${checked ? `<div class="feedback-line ${isRight ? "ok" : "err"}"><span>${isRight ? "✓ Correct!" : `✕ Answer: ${item.answer}.`}</span></div>` : ""}
+            </div>
+          `;
+        }).join("")}
+      `;
+
+      renderSplitExercise(main, ["B", "C", "D", "E"], false, 7, "Skimming Paragraphs B–E", "4 items",
+        "Read Paragraphs B–E as quickly as possible. In which paragraphs are the topics below mentioned?",
+        qHTML,
+        () => { state.checked.ex7 = true; saveState(); renderApp(); },
+        () => { state.answers.ex7 = {}; state.checked.ex7 = false; saveState(); renderApp(); }
+      );
+
+      main.querySelector(".js-t7-toggle").addEventListener("click", () => toggleCountdown("ex7"));
+      main.querySelector(".js-t7-reset").addEventListener("click", () => resetCountdown("ex7", 120));
+      main.querySelectorAll(".js-ex7-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.answers.ex7[btn.dataset.id] = btn.dataset.val;
+          state.checked.ex7 = false;
+          saveState();
+          renderApp();
+        });
+      });
+    }
+
+    /* --- EXERCISE 8: IELTS Exam Reading Task — MCQ on Paragraphs B–E --- */
+    function renderEx8(main) {
+      const checked = state.checked.ex8;
+      const flaggedKeys = Object.keys(state.ex8Flagged).filter(k => state.ex8Flagged[k]);
+
+      const flaggedBarHTML = flaggedKeys.length ? `
+        <div class="flagged-bar">
+          <span>🚩 Flagged for review:</span>
+          ${flaggedKeys.map(k => `<button type="button" class="tool-btn js-jump-flag" data-qid="${k}">Q${k.replace("q", "")}</button>`).join("")}
+        </div>
+      ` : "";
+
+      const qHTML = `
+        <div class="timer-bar">
+          <div>📝 IELTS Exam Task (Optional Timer)</div>
+          <div class="btn-group" style="align-items:center;">
+            <span>⏱ <span id="timerDisplay_ex8">${formatMMSS(timerState.ex8.remaining)}</span></span>
+            <button type="button" class="tool-btn js-t8-toggle">${timerState.ex8.running ? "⏸ Pause" : "▶ Start 10:00"}</button>
+            <button type="button" class="tool-btn js-t8-reset">↺ Reset</button>
+          </div>
+        </div>
+        ${flaggedBarHTML}
+        ${EX8_DATA.map(item => {
+          const val = state.answers.ex8[item.id];
+          const isRight = checked && val === item.answer;
+          const isWrong = checked && val !== item.answer;
+          const hLevel = state.ex8HintLevel[item.id] || 0;
+          const isFlagged = !!state.ex8Flagged[item.id];
+
+          return `
+            <div class="q-item ${isRight ? "correct" : isWrong ? "incorrect" : ""}" id="ex8_${item.id}">
+              <div class="q-top-row">
+                <div class="q-text question-prompt-guard">${item.question}</div>
+                <button type="button" class="flag-btn js-flag-btn ${isFlagged ? "flagged" : ""}" data-id="${item.id}">
+                  ${isFlagged ? "🚩 Flagged" : "⚑ Flag"}
+                </button>
+              </div>
+              <div class="mcq-options">
+                ${item.options.map((opt, idx) => {
+                  let cls = "mcq-card js-ex8-opt";
+                  if (val === idx) cls += " selected";
+                  if (checked && idx === item.answer) cls += " correct-ans";
+                  else if (checked && val === idx && idx !== item.answer) cls += " wrong-ans";
+                  return `<button type="button" class="${cls}" data-id="${item.id}" data-idx="${idx}"><span class="mcq-letter">${String.fromCharCode(65 + idx)}</span><span>${opt}</span></button>`;
+                }).join("")}
+              </div>
+              <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                ${hLevel < 2 ? `<button type="button" class="tool-btn js-hint-btn" data-id="${item.id}">💡 Hint ${hLevel + 1}/2</button>` : ""}
+              </div>
+              ${hLevel >= 1 ? `<div class="hint-box"><strong>Hint 1:</strong> ${item.hints[0]}</div>` : ""}
+              ${hLevel >= 2 ? `<div class="hint-box"><strong>Hint 2:</strong> ${item.hints[1]}</div>` : ""}
+              ${checked ? `
+                <div class="feedback-line ${isRight ? "ok" : "err"}">
+                  <span>${isRight ? "✓ Correct!" : `✕ Correct option: ${String.fromCharCode(65 + item.answer)}.`}</span>
+                  <button type="button" class="locate-btn js-locate-ex8" data-sid="${item.evidenceId}">📍 Locate Evidence</button>
+                </div>
+                <div class="paraphrase-badge">🔗 Paraphrase Linker: ${item.paraphrase}</div>
+              ` : ""}
+            </div>
+          `;
+        }).join("")}
+      `;
+
+      renderSplitExercise(main, ["B", "C", "D", "E"], false, 8, "IELTS Exam Reading Task — Multiple Choice", "4 items",
+        "Read Paragraphs B–E again, then read the questions and options carefully. Choose the correct answers.",
+        qHTML,
+        () => { state.checked.ex8 = true; saveState(); renderApp(); },
+        () => { state.answers.ex8 = {}; state.checked.ex8 = false; saveState(); renderApp(); }
+      );
+
+      main.querySelector(".js-t8-toggle").addEventListener("click", () => toggleCountdown("ex8"));
+      main.querySelector(".js-t8-reset").addEventListener("click", () => resetCountdown("ex8", 600));
+      main.querySelectorAll(".js-ex8-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.answers.ex8[btn.dataset.id] = parseInt(btn.dataset.idx, 10);
+          state.checked.ex8 = false;
+          saveState();
+          renderApp();
+        });
+      });
+      main.querySelectorAll(".js-flag-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          state.ex8Flagged[id] = !state.ex8Flagged[id];
+          saveState();
+          renderApp();
+        });
+      });
+      main.querySelectorAll(".js-jump-flag").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const el = document.getElementById(`ex8_${btn.dataset.qid}`);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+      });
+      main.querySelectorAll(".js-hint-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const cur = state.ex8HintLevel[id] || 0;
+          if (cur < 2) {
+            state.ex8HintLevel[id] = cur + 1;
+            state.hintsUsed += 1;
+            saveState();
+            renderApp();
+          }
+        });
+      });
+      main.querySelectorAll(".js-locate-ex8").forEach(btn => {
+        btn.addEventListener("click", () => flashEvidence(`.sentence-span[data-sid="${btn.dataset.sid}"]`));
+      });
+    }
+
+    /* --- EXERCISE 9: Language of Prediction --- */
+    function renderEx9(main) {
+      const checked = state.checked.ex9;
+      const usedSet = new Set(Object.values(state.answers.ex9).filter(Boolean));
+
+      const chipsHTML = EX9_DATA.chips.map(c =>
+        `<button type="button" class="word-chip js-ex9-chip ${usedSet.has(c) ? "used" : ""}" data-chip="${c}">${c}</button>`
+      ).join("");
+
+      const itemsHTML = EX9_DATA.items.map(item => {
+        const val = state.answers.ex9[item.id];
+        const isRight = checked && val === item.answer;
+        const isWrong = checked && val !== item.answer;
+        return `
+          <div class="q-item ${isRight ? "correct" : isWrong ? "incorrect" : ""}">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+              <div class="q-text question-prompt-guard" style="flex:1; min-width:220px;">${item.html}</div>
+              <div class="drop-slot js-ex9-slot ${val ? "filled" : ""} ${isRight ? "correct" : isWrong ? "incorrect" : ""}" data-id="${item.id}" style="width:160px;" tabindex="0" role="button">
+                ${val ? val : "Tap to place"}
+              </div>
+            </div>
+            ${isWrong ? `<div class="feedback-line err"><span>✕ Correct meaning: ${item.answer}</span></div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      main.innerHTML = `
+        <div class="card">
+          <div class="ex-header">
+            <div>
+              <span class="ex-badge">Exercise 9 • 5 items</span>
+              <h1 class="ex-title">Language of Prediction</h1>
+              <p class="ex-instruction question-prompt-guard">In an IELTS Reading text about the future, you are likely to see words and phrases that are used to make predictions. Match the meanings with the underlined words and phrases.</p>
+            </div>
+          </div>
+          <div class="chip-bank">${chipsHTML}</div>
+          ${itemsHTML}
+          ${navFooterHTML(9)}
+        </div>
+      `;
+
+      main.querySelectorAll(".js-ex9-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedChip = btn.dataset.chip;
+          main.querySelectorAll(".js-ex9-chip").forEach(b => b.classList.toggle("selected", b.dataset.chip === selectedChip));
+        });
+      });
+
+      main.querySelectorAll(".js-ex9-slot").forEach(slot => {
+        slot.addEventListener("click", () => {
+          const id = slot.dataset.id;
+          if (selectedChip) {
+            Object.keys(state.answers.ex9).forEach(k => { if (state.answers.ex9[k] === selectedChip) delete state.answers.ex9[k]; });
+            state.answers.ex9[id] = selectedChip;
+            state.checked.ex9 = false;
+            saveState();
+            renderApp();
+          } else if (state.answers.ex9[id]) {
+            delete state.answers.ex9[id];
+            state.checked.ex9 = false;
+            saveState();
+            renderApp();
+          } else {
+            showToast("Tap a word chip above first!");
+          }
+        });
+      });
+
+      wireNavFooter(main, 9,
+        () => { state.checked.ex9 = true; saveState(); renderApp(); },
+        () => { state.answers.ex9 = {}; state.checked.ex9 = false; saveState(); renderApp(); }
+      );
+    }
+
+    /* --- EXERCISE 10: Strategy Summary Gap-Fill --- */
+    function renderEx10(main) {
+      const checked = state.checked.ex10;
+      const usedSet = new Set(Object.values(state.answers.ex10).filter(Boolean));
+
+      const chipsHTML = EX10_DATA.chips.map(c =>
+        `<button type="button" class="word-chip js-ex10-chip ${usedSet.has(c) ? "used" : ""}" data-chip="${c}">${c}</button>`
+      ).join("");
+
+      const itemsHTML = EX10_DATA.items.map(item => {
+        const val = state.answers.ex10[item.id];
+        const isRight = checked && val === item.answer;
+        const isWrong = checked && val !== item.answer;
+        return `
+          <div class="q-item ${isRight ? "correct" : isWrong ? "incorrect" : ""}">
+            <div class="q-text question-prompt-guard" style="line-height:2;">
+              ${item.before}<span class="inline-slot js-ex10-slot ${val ? "filled" : ""} ${isRight ? "correct" : isWrong ? "incorrect" : ""}" data-id="${item.id}" tabindex="0" role="button">${val ? val : "tap to place"}</span>${item.after}
+            </div>
+            ${isWrong ? `<div class="feedback-line err"><span>✕ Correct phrase: ${item.answer}</span></div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      main.innerHTML = `
+        <div class="card">
+          <div class="ex-header">
+            <div>
+              <span class="ex-badge">Exercise 10 • 4 items</span>
+              <h1 class="ex-title">Strategy Summary Gap-Fill</h1>
+              <p class="ex-instruction question-prompt-guard">Think about what you’ve learnt in this unit. Complete the advice using the phrases in the box.</p>
+            </div>
+          </div>
+          <div class="chip-bank">${chipsHTML}</div>
+          ${itemsHTML}
+          ${navFooterHTML(10)}
+        </div>
+      `;
+
+      main.querySelectorAll(".js-ex10-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedChip = btn.dataset.chip;
+          main.querySelectorAll(".js-ex10-chip").forEach(b => b.classList.toggle("selected", b.dataset.chip === selectedChip));
+        });
+      });
+
+      main.querySelectorAll(".js-ex10-slot").forEach(slot => {
+        slot.addEventListener("click", () => {
+          const id = slot.dataset.id;
+          if (selectedChip) {
+            Object.keys(state.answers.ex10).forEach(k => { if (state.answers.ex10[k] === selectedChip) delete state.answers.ex10[k]; });
+            state.answers.ex10[id] = selectedChip;
+            state.checked.ex10 = false;
+            saveState();
+            renderApp();
+          } else if (state.answers.ex10[id]) {
+            delete state.answers.ex10[id];
+            state.checked.ex10 = false;
+            saveState();
+            renderApp();
+          } else {
+            showToast("Tap a phrase chip above first!");
+          }
+        });
+      });
+
+      wireNavFooter(main, 10,
+        () => { state.checked.ex10 = true; saveState(); renderApp(); },
+        () => { state.answers.ex10 = {}; state.checked.ex10 = false; saveState(); renderApp(); }
+      );
+    }
+
+    /* --- HELPER FOR SPLIT-SCREEN EXERCISES --- */
+    function renderSplitExercise(main, paraKeys, showParts, exNum, title, countLabel, instruction, questionsHTML, onCheck, onRetry) {
+      main.innerHTML = `
+        <div class="split-layout">
+          <aside class="passage-pane" id="desktopPassagePane">
+            ${buildPassagePaneHTML(paraKeys, showParts)}
+          </aside>
+          <section class="card" style="margin-bottom:0;">
+            <div class="ex-header">
+              <div>
+                <span class="ex-badge">Exercise ${exNum} • ${countLabel}</span>
+                <h1 class="ex-title">${title}</h1>
+                <p class="ex-instruction question-prompt-guard">${instruction}</p>
+              </div>
+            </div>
+            ${questionsHTML}
+            ${navFooterHTML(exNum)}
+          </section>
+        </div>
+      `;
+      wirePassageToolbar(document.getElementById("desktopPassagePane"), paraKeys);
+      wireNavFooter(main, exNum, onCheck, onRetry);
+    }
+
+    /* --- RESULTS SCREEN --- */
+    function renderResults(main) {
+      const total = getTotalScore();
+      const pct = Math.round((total / TOTAL_ITEMS) * 100);
+      const mins = Math.max(1, Math.round(state.elapsedSeconds / 60));
+      const student = state.studentName.trim() || "Student";
+
+      const breakdownHTML = EX_META.map(m => {
+        const s = getExerciseScore(m.num);
+        const perfect = s === m.total;
+        return `
+          <div class="breakdown-item js-jump-ex" data-ex="${m.num}">
+            <span>Ex ${m.num}: ${m.short}</span>
+            <span style="color:${perfect ? "var(--success)" : "var(--primary)"};">${s} / ${m.total}</span>
+          </div>
+        `;
+      }).join("");
+
+      main.innerHTML = `
+        <div class="card">
+          <div class="results-hero">
+            <div class="score-ring" style="--pct:${pct};">
+              <div class="score-ring-inner">
+                <div style="font-size:22px; color:var(--primary);">${pct}%</div>
+                <div style="font-size:12px; color:var(--text-muted);">${total}/${TOTAL_ITEMS}</div>
+              </div>
+            </div>
+            <div>
+              <span class="ex-badge">Unit 3 Complete</span>
+              <h1 class="ex-title" style="margin-bottom:4px;">${escapeHTML(student)}’s Score Report</h1>
+              <div style="font-size:13.5px; color:var(--text-secondary); font-weight:600;">
+                Time: ${mins}m | Hints used: ${state.hintsUsed}
+              </div>
+            </div>
+          </div>
+
+          <div class="breakdown-grid">${breakdownHTML}</div>
+
+          <div class="btn-group" style="margin-top:18px;">
+            <button type="button" id="copyReportBtn" class="btn btn-primary">📋 Copy Score Report</button>
+            <button type="button" id="retryMistakesBtn" class="btn btn-secondary">🎯 Retry Only Mistakes</button>
+            <button type="button" id="openVocabBtn" class="btn btn-secondary">🗂️ Review Unit Vocabulary</button>
+            <button type="button" id="printPdfBtn" class="btn btn-secondary">🖨️ Print / Save PDF</button>
+            <button type="button" id="resetAllBtn" class="btn btn-danger">🗑 Reset All Progress</button>
+          </div>
+        </div>
+      `;
+
+      main.querySelectorAll(".js-jump-ex").forEach(el => {
+        el.addEventListener("click", () => {
+          state.currentStep = parseInt(el.dataset.ex, 10);
+          saveState();
+          renderApp();
+        });
+      });
+
+      document.getElementById("copyReportBtn").addEventListener("click", copyTelegramReport);
+      document.getElementById("retryMistakesBtn").addEventListener("click", retryOnlyMistakes);
+      document.getElementById("openVocabBtn").addEventListener("click", openVocabModal);
+      document.getElementById("printPdfBtn").addEventListener("click", () => window.print());
+      document.getElementById("resetAllBtn").addEventListener("click", () => {
+        document.getElementById("confirmModal").classList.add("open");
+      });
+    }
+
+    /* ==========================================================================
+       8. RETRY ONLY MISTAKES & TELEGRAM REPORT
+       ========================================================================== */
+    function retryOnlyMistakes() {
+      let firstMistakeEx = null;
+
+      // Ex 1
+      EX1_DATA.answers.forEach((ans, i) => {
+        if (state.answers.ex1[i] !== ans) {
+          state.answers.ex1[i] = null;
+          state.checked.ex1 = false;
+          if (!firstMistakeEx) firstMistakeEx = 1;
+        }
+      });
+      // Ex 2
+      EX2_DATA.forEach(item => {
+        if (state.answers.ex2[item.id] !== item.answer) {
+          delete state.answers.ex2[item.id];
+          state.checked.ex2 = false;
+          if (!firstMistakeEx) firstMistakeEx = 2;
+        }
+      });
+      // Ex 3
+      if (state.answers.ex3 !== EX3_DATA.answer) {
+        state.answers.ex3 = null;
+        state.checked.ex3 = false;
+        if (!firstMistakeEx) firstMistakeEx = 3;
+      }
+      // Ex 4
+      if (state.answers.ex4 !== EX4_DATA.answer) {
+        state.answers.ex4 = null;
+        state.checked.ex4 = false;
+        if (!firstMistakeEx) firstMistakeEx = 4;
+      }
+      // Ex 5
+      EX5_DATA.forEach(item => {
+        if (state.answers.ex5[item.id] !== item.answer) {
+          delete state.answers.ex5[item.id];
+          state.checked.ex5 = false;
+          if (!firstMistakeEx) firstMistakeEx = 5;
+        }
+      });
+      // Ex 6
+      EX6_DATA.forEach(item => {
+        if (state.answers.ex6[item.id] !== item.answer) {
+          delete state.answers.ex6[item.id];
+          state.checked.ex6 = false;
+          if (!firstMistakeEx) firstMistakeEx = 6;
+        }
+      });
+      // Ex 7
+      EX7_DATA.forEach(item => {
+        if (state.answers.ex7[item.id] !== item.answer) {
+          delete state.answers.ex7[item.id];
+          state.checked.ex7 = false;
+          if (!firstMistakeEx) firstMistakeEx = 7;
+        }
+      });
+      // Ex 8
+      EX8_DATA.forEach(item => {
+        if (state.answers.ex8[item.id] !== item.answer) {
+          delete state.answers.ex8[item.id];
+          state.checked.ex8 = false;
+          if (!firstMistakeEx) firstMistakeEx = 8;
+        }
+      });
+      // Ex 9
+      EX9_DATA.items.forEach(item => {
+        if (state.answers.ex9[item.id] !== item.answer) {
+          delete state.answers.ex9[item.id];
+          state.checked.ex9 = false;
+          if (!firstMistakeEx) firstMistakeEx = 9;
+        }
+      });
+      // Ex 10
+      EX10_DATA.items.forEach(item => {
+        if (state.answers.ex10[item.id] !== item.answer) {
+          delete state.answers.ex10[item.id];
+          state.checked.ex10 = false;
+          if (!firstMistakeEx) firstMistakeEx = 10;
+        }
+      });
+
+      if (!firstMistakeEx) {
+        showToast("🎉 You already have 38/38 — no mistakes to retry!");
+        return;
+      }
+      state.currentStep = firstMistakeEx;
+      saveState();
+      renderApp();
+      showToast(`Cleared mistakes! Starting from Exercise ${firstMistakeEx}.`);
+    }
+
+    function copyTelegramReport() {
+      const total = getTotalScore();
+      const pct = Math.round((total / TOTAL_ITEMS) * 100);
+      const mins = Math.max(1, Math.round(state.elapsedSeconds / 60));
+      const student = state.studentName.trim() || "Student";
+
+      const lines = [
+        "📘 Mindset for IELTS Foundation — Unit 3: Reading (Cities of the Future)",
+        `👤 Student: ${student}`,
+        `🏆 Overall Score: ${total}/${TOTAL_ITEMS} (${pct}%)`,
+        `⏱️ Time: ${mins}m | 💡 Hints used: ${state.hintsUsed}`,
+        "",
+        "📊 Breakdown:",
+        ...EX_META.map(m => `• Ex ${m.num} (${m.short}): ${getExerciseScore(m.num)}/${m.total}`),
+        "",
+        "By Teacher Hassani-Nejad | @MohammadJavadH"
+      ];
+      const text = lines.join("\n");
+
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("✅ Copied! Paste into Telegram.");
+      } catch (e) {
+        showToast("Unable to copy automatically.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* ==========================================================================
+       9. GLOSSARY POPOVER, VOCAB FLIP-CARDS & MOBILE DRAWER
+       ========================================================================== */
+    const popEl = document.getElementById("glossaryPopover");
+    let currentPopWord = "";
+
+    function openGlossaryPopover(wordKey, anchorEl) {
+      const entry = GLOSSARY_MAP[wordKey];
+      if (!entry) return;
+      currentPopWord = entry.word;
+      document.getElementById("popWord").textContent = entry.word;
+      document.getElementById("popPos").textContent = entry.pos;
+      document.getElementById("popDef").textContent = entry.def;
+
+      popEl.classList.add("open");
+      const rect = anchorEl.getBoundingClientRect();
+      const top = Math.min(window.innerHeight - 170, Math.max(12, rect.bottom + 8));
+      const left = Math.min(window.innerWidth - 320, Math.max(12, rect.left));
+      popEl.style.top = top + "px";
+      popEl.style.left = left + "px";
+    }
+
+    function closeGlossaryPopover() {
+      popEl.classList.remove("open");
+    }
+
+    document.getElementById("closePopBtn").addEventListener("click", closeGlossaryPopover);
+    document.getElementById("popSpeakBtn").addEventListener("click", () => {
+      if (currentPopWord) TTS.speakSingleWord(currentPopWord);
+    });
+    document.addEventListener("click", (e) => {
+      if (popEl.classList.contains("open") && !popEl.contains(e.target) && !e.target.classList.contains("glossary-word")) {
+        closeGlossaryPopover();
+      }
+    });
+
+    // Vocabulary Flip-Cards
+    let vocabDeck = [...GLOSSARY];
+    let vocabIdx = 0;
+
+    function openVocabModal() {
+      vocabIdx = 0;
+      document.getElementById("flipCard").classList.remove("flipped");
+      renderVocabCard();
+      document.getElementById("vocabModal").classList.add("open");
+    }
+
+    function renderVocabCard() {
+      const card = vocabDeck[vocabIdx];
+      document.getElementById("fcWord").textContent = card.word;
+      document.getElementById("fcPos").textContent = card.pos;
+      document.getElementById("fcDef").textContent = card.def;
+      document.getElementById("fcContext").textContent = `“${card.context}”`;
+      document.getElementById("vocabCounter").textContent = `Card ${vocabIdx + 1} of ${vocabDeck.length}`;
+      const masteredCount = Object.values(state.masteredVocab).filter(Boolean).length;
+      document.getElementById("vocabMastery").textContent = `Mastered: ${masteredCount} / ${GLOSSARY.length}`;
+      const gotItBtn = document.getElementById("fcGotItBtn");
+      gotItBtn.textContent = state.masteredVocab[card.word] ? "✓ Mastered" : "✓ Got it!";
+    }
+
+    document.getElementById("flipScene").addEventListener("click", (e) => {
+      if (e.target.id === "fcSpeakBtn") return;
+      document.getElementById("flipCard").classList.toggle("flipped");
+    });
+    document.getElementById("fcSpeakBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      TTS.speakSingleWord(vocabDeck[vocabIdx].word);
+    });
+    document.getElementById("fcPrevBtn").addEventListener("click", () => {
+      vocabIdx = (vocabIdx - 1 + vocabDeck.length) % vocabDeck.length;
+      document.getElementById("flipCard").classList.remove("flipped");
+      renderVocabCard();
+    });
+    document.getElementById("fcNextBtn").addEventListener("click", () => {
+      vocabIdx = (vocabIdx + 1) % vocabDeck.length;
+      document.getElementById("flipCard").classList.remove("flipped");
+      renderVocabCard();
+    });
+    document.getElementById("fcShuffleBtn").addEventListener("click", () => {
+      for (let i = vocabDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [vocabDeck[i], vocabDeck[j]] = [vocabDeck[j], vocabDeck[i]];
+      }
+      vocabIdx = 0;
+      document.getElementById("flipCard").classList.remove("flipped");
+      renderVocabCard();
+    });
+    document.getElementById("fcGotItBtn").addEventListener("click", () => {
+      const w = vocabDeck[vocabIdx].word;
+      state.masteredVocab[w] = !state.masteredVocab[w];
+      saveState();
+      renderVocabCard();
+    });
+    document.getElementById("closeVocabBtn").addEventListener("click", () => {
+      document.getElementById("vocabModal").classList.remove("open");
+    });
+
+    // Mobile Passage Drawer
+    function openMobileDrawer() {
+      document.getElementById("passageDrawer").classList.add("open");
+      document.getElementById("passageDrawer").setAttribute("aria-hidden", "false");
+    }
+    function closeMobileDrawer() {
+      document.getElementById("passageDrawer").classList.remove("open");
+      document.getElementById("passageDrawer").setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("peekPassageFab").addEventListener("click", openMobileDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeMobileDrawer);
+    document.getElementById("passageDrawer").addEventListener("click", (e) => {
+      if (e.target.id === "passageDrawer") closeMobileDrawer();
+    });
+
+    /* ==========================================================================
+       10. GLOBAL UI EVENTS, COPY GUARD, THEME & INIT
+       ========================================================================== */
+    function escapeHTML(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+
+    // Theme toggle
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeToggleBtn").textContent = state.theme === "dark" ? "☀️ Light" : "🌙 Dark";
+    }
+    document.getElementById("themeToggleBtn").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
+    });
+
+    // Scratchpad
+    const scratchDrawer = document.getElementById("scratchpadDrawer");
+    const scratchArea = document.getElementById("scratchpadTextarea");
+    scratchArea.value = state.scratchpad || "";
+    scratchArea.addEventListener("input", () => {
+      state.scratchpad = scratchArea.value;
+      saveState();
+    });
+    document.getElementById("scratchpadToggleBtn").addEventListener("click", () => {
+      const open = scratchDrawer.classList.toggle("open");
+      document.getElementById("scratchpadToggleBtn").classList.toggle("active", open);
+      document.getElementById("scratchpadToggleBtn").setAttribute("aria-expanded", String(open));
+    });
+    document.getElementById("closeScratchpadBtn").addEventListener("click", () => {
+      scratchDrawer.classList.remove("open");
+      document.getElementById("scratchpadToggleBtn").classList.remove("active");
+    });
+
+    // Edit Name Modal
+    document.getElementById("studentBadgeBtn").addEventListener("click", () => {
+      document.getElementById("modalNameInput").value = state.studentName || "";
+      document.getElementById("nameModal").classList.add("open");
+    });
+    document.getElementById("cancelNameBtn").addEventListener("click", () => {
+      document.getElementById("nameModal").classList.remove("open");
+    });
+    document.getElementById("saveNameBtn").addEventListener("click", () => {
+      state.studentName = document.getElementById("modalNameInput").value.trim();
+      saveState();
+      document.getElementById("nameModal").classList.remove("open");
+      renderApp();
+      showToast("Name updated!");
+    });
+
+    // Confirm Reset Modal
+    document.getElementById("confirmCancelBtn").addEventListener("click", () => {
+      document.getElementById("confirmModal").classList.remove("open");
+    });
+    document.getElementById("confirmOkBtn").addEventListener("click", () => {
+      const keepName = state.studentName;
+      const keepTheme = state.theme;
+      state = defaultState();
+      state.studentName = keepName;
+      state.theme = keepTheme;
+      saveState();
+      document.getElementById("confirmModal").classList.remove("open");
+      scratchArea.value = "";
+      renderApp();
+      showToast("All progress reset.");
+    });
+
+    // Copy/Paste Guard strictly on reading passage & question prompt containers
+    ["copy", "cut", "contextmenu"].forEach(evtName => {
+      document.addEventListener(evtName, (e) => {
+        if (e.target.closest && e.target.closest(".reading-passage-guard, .question-prompt-guard")) {
+          e.preventDefault();
+        }
+      });
+    });
+
+    // In-App Browser Detection
+    if (/Telegram|WhatsApp|FBAN|FBAV|Instagram|Line|wv/i.test(navigator.userAgent || "")) {
+      document.getElementById("webviewBanner").classList.add("visible");
+    }
+    document.getElementById("dismissBannerBtn").addEventListener("click", () => {
+      document.getElementById("webviewBanner").classList.remove("visible");
+    });
+
+    // Initial Boot
+    applyTheme();
+    applyReadingComfort();
+    renderApp();
+  })();
+  </script>
+</body>
+</html>
